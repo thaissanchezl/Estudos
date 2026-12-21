@@ -82,6 +82,7 @@ nav button b{display:block;font-size:1.2rem}
 nav button[aria-selected=true]{background:var(--soft);color:var(--ink)}
 @media(min-width:760px){nav{position:static;background:none;border:0;padding:0;gap:4px}nav button{flex:none;padding:8px 14px;font-size:.88rem;display:flex;gap:6px;align-items:center}nav button b{font-size:1rem;display:inline}}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card.semana-atual{outline:2px solid var(--ac);outline-offset:-2px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:9;max-width:90%;text-align:center}
 </style>
 </head>
@@ -91,6 +92,7 @@ nav button[aria-selected=true]{background:var(--soft);color:var(--ink)}
 <button role="tab" data-v="inicio"><b>🏠</b>Início</button>
 <button role="tab" data-v="registrar"><b>✍️</b>Registrar</button>
 <button role="tab" data-v="cron"><b>🗓️</b>Cronograma</button>
+<button role="tab" data-v="atual"><b>🎯</b>Atual</button>
 <button role="tab" data-v="editais"><b>📢</b>Editais</button>
 <button role="tab" data-v="materias"><b>⚖️</b>Matérias</button>
 </nav></div></header>
@@ -219,7 +221,40 @@ h+='<div class="two"><div><label for="pd">Data</label><input type="date" id="pd"
 if(state.exams.length)h+='<div class="panel" style="margin-top:12px">'+state.exams.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(x){return '<div class="item row"><div><b>'+AREAS[x.area].i+' '+esc(x.name)+'</b><div class="mut">'+parse(x.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})+'</div></div><button class="ghost" data-dp="'+x.id+'">Excluir</button></div>'}).join("")+'</div>';
 return h}
 
-function render(){var v={inicio:inicio,registrar:registrar,cron:cron,editais:editais,materias:materias}[view];
+function atual(){
+var prova=new Date(2027,1,14),hoje=new Date();hoje=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
+var dias=Math.round((prova-hoje)/864e5);
+var h='<h1>Cronograma atual de estudos</h1><p class="sub">Estágio em Direito na PGE-PE · Edital nº 001/2026 (IGEDUC)</p>';
+h+='<div class="hero"><div class="big">'+(dias>1?dias+'<small>dias para a prova</small>':dias===1?'1<small>dia para a prova</small>':dias===0?'Hoje!<small>é o dia da prova 🎉</small>':'Prova realizada')+'</div>';
+h+='<p>Prova objetiva: <b>domingo, 14/02/2027, das 14h às 17h</b>, no Recife.</p>';
+h+='<div class="pill">60 questões · 100 pontos · corte de 50 pontos</div></div>';
+if(hoje<=new Date(2026,11,29))h+='<div class="note" style="margin-top:12px">💳 <b>Boleto da inscrição: R$ 30,00</b> — pague até <b>29/12/2026</b> para confirmar sua inscrição. <a class="lnk" style="margin:0" href="https://igeduc.selecao.net.br/informacoes/194/" target="_blank" rel="noopener">Página oficial da seleção ↗</a></div>';
+var DISC=[["Direito Constitucional",10,20,1],["Direito Administrativo",10,20,1],["Direito Processual Civil",10,20,1],["Direito Tributário",10,20,1],["Direito Financeiro",4,4,0],["Direito Civil",4,4,0],["Direito Empresarial",4,4,0],["Direito do Trabalho",4,4,0],["Direito Processual do Trabalho",4,4,0]];
+h+='<h2>Disciplinas e peso na prova</h2><div class="panel">'+DISC.map(function(d){
+return '<div class="subj"><div class="row"><span class="name"><b>'+d[0]+'</b>'+(d[3]?' <span class="badge a">PRIORIDADE</span>':'')+'</span><span class="mut">'+d[1]+' questões · '+d[2]+' pontos</span></div><div class="bar"><i style="--c:'+(d[3]?'#c94a85':'#a38ae0')+';width:'+(d[2]/20*100)+'%"></i></div></div>'}).join("");
+h+='<p class="mut" style="margin:12px 0 0">As 4 disciplinas prioritárias somam 40 questões e <b>80 dos 100 pontos</b> — é nelas que a aprovação se decide. As outras 5 valem 4 pontos cada: revisão de lei seca e questões resolve.</p></div>';
+var SEM=[
+["22 a 28/12/2026","Semana do Natal · leve, ~10h","Base das prioritárias: Constitucional (princípios e direitos fundamentais) e Administrativo (princípios e atos administrativos). Exercícios leves para aquecer. Descanso no dia 25."],
+["29/12/2026 a 04/01/2027","Semana do Ano Novo · leve, ~10h","Processual Civil (princípios, jurisdição e competência) e Tributário (sistema tributário nacional e limitações ao poder de tributar). Pague o boleto até 29/12! Descanso no dia 01/01."],
+["05 a 11/01/2027","Teoria + exercícios · 15h","Constitucional (organização do Estado e Poderes) e Administrativo (licitações e contratos — Lei 14.133/2021). Rodízio da sexta: Direito Civil (LINDB, pessoas e bens)."],
+["12 a 18/01/2027","Teoria + exercícios · 15h","Processual Civil (petição inicial, defesa e provas) e Tributário (tributos em espécie e crédito tributário). Rodízio da sexta: Direito Financeiro (orçamento público e noções de LRF)."],
+["19 a 25/01/2027","Teoria + exercícios · 15h","Constitucional (Poder Judiciário e funções essenciais à Justiça, com foco em advocacia pública) e Administrativo (agentes públicos e responsabilidade civil do Estado). Rodízio da sexta: Direito Empresarial (sociedades e títulos de crédito)."],
+["26/01 a 01/02/2027","Fechando o conteúdo · 15h","Processual Civil (recursos, cumprimento de sentença e Fazenda Pública em juízo) e Tributário (processo administrativo fiscal e execução fiscal). Rodízio da sexta: Direito do Trabalho e Processual do Trabalho (contrato, verbas rescisórias e reclamação trabalhista)."],
+["02 a 08/02/2027","Reta final · 15h","Dois simulados completos de 60 questões, cronometrados em 3h, com correção detalhada. Revisão dos temas mais errados nas 4 prioritárias e passada rápida de lei seca nas 5 disciplinas de 4 questões."],
+["09 a 14/02/2027","Semana da prova · leve, ~8h","Só revisão leve: resumos, lei seca e questões comentadas. Nada de conteúdo novo. Sábado (13/02) de descanso e domingo (14/02) é o dia da prova — confira o local e leve documento com foto."]];
+var INI=[[2026,11,22],[2026,11,29],[2027,0,5],[2027,0,12],[2027,0,19],[2027,0,26],[2027,1,2],[2027,1,9]];
+h+='<h2>Plano semana a semana</h2><div class="grid c2">'+SEM.map(function(s,i){
+var ini=new Date(INI[i][0],INI[i][1],INI[i][2]),agora=hoje>=ini&&hoje<addDays(ini,7);
+return '<div class="card'+(agora?' semana-atual':'')+'"><span class="badge '+(agora?'a':'p')+'">SEMANA '+(i+1)+(agora?' · VOCÊ ESTÁ AQUI':'')+'</span><h3>'+s[0]+'</h3><div class="meta"><span>🕒 <b>'+s[1]+'</b></span></div><div class="mut">'+s[2]+'</div></div>'}).join("")+'</div>';
+var GRADE=[["Segunda","Direito Constitucional"],["Terça","Direito Administrativo"],["Quarta","Direito Processual Civil"],["Quinta","Direito Tributário"],["Sexta","Rodízio das disciplinas de 4 questões"],["Sábado","Exercícios mistos + revisão da semana"],["Domingo","Descanso ou revisão leve (opcional)"]];
+var hj=(new Date().getDay()+6)%7;
+h+='<h2>Grade semanal sugerida</h2><div class="panel">'+GRADE.map(function(g,i){
+return '<div class="item row"><span class="name"><b>'+g[0]+'</b>'+(i===hj?' <span class="badge a">HOJE</span>':'')+'</span><span class="mut" style="text-align:right">'+g[1]+(i<6?' · 2h30':' · 1h')+'</span></div>'}).join("");
+h+='<p class="mut" style="margin:12px 0 0">Segunda a sábado, 2h30 por dia = <b>15h na semana</b>, sua meta. Em cada sessão: ~1h30 de teoria/lei seca + 1h de questões. Registre cada estudo na aba Registrar para acompanhar o progresso.</p></div>';
+h+='<div class="note" style="margin-top:16px">🎯 <b>Dicas rápidas:</b> priorize lei seca + questões da banca IGEDUC; nas semanas de festa, pouco e constante vale mais que maratona; e confirme o local da prova na <a class="lnk" style="margin:0" href="https://igeduc.selecao.net.br/informacoes/194/" target="_blank" rel="noopener">página oficial da seleção ↗</a> quando sair o cartão de confirmação.</div>';
+return h}
+
+function render(){var v={inicio:inicio,registrar:registrar,cron:cron,atual:atual,editais:editais,materias:materias}[view];
 document.documentElement.style.setProperty("--ac",(AREAS[fil]||AREAS.faculdade).c);
 $("#app").innerHTML=v();document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===view)})}
 function go(v){view=v;render();window.scrollTo(0,0)}
