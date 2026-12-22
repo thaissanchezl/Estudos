@@ -158,8 +158,8 @@ var PGESEM=[[0,7,"Semana 1 · 04 a 10/01","Fase 1 — Cobertura dos temas priori
 function pgeDia(t){return PGE.filter(function(x){return x[0]===t})[0]}
 function pgeCard(){var t=ymd(new Date()),d=pgeDia(t);
 if(t<"2027-01-04"){var n=Math.round((parse("2027-01-04")-parse(t))/864e5),p=PGE[0];
-return '<div class="panel"><div class="item"><span class="badge a">🎯 CRONOGRAMA PGE-PE</span><div style="margin-top:8px"><b>Começa segunda, 04/01/2027</b> — '+(n===1?'falta 1 dia':'faltam '+n+' dias')+'. São 2h de estudo todos os dias até a prova (14/02).</div><div class="mut" style="margin-top:6px">Primeiro dia: <b>'+p[1]+'</b> — '+p[2]+'.</div><div style="margin-top:10px"><button class="primary" data-go="atual" style="margin:0">Ver cronograma completo</button></div></div></div>'}
-if(d)return '<div class="panel"><div class="item"><span class="badge a">🎯 HOJE · PGE-PE · 2H DE ESTUDO</span><div style="margin-top:8px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:6px">'+d[3]+'</div><div style="margin-top:10px"><a class="lnk" style="margin:0;font-size:1rem" href="'+d[4]+'">Abrir o material de hoje →</a></div><div style="margin-top:10px"><button class="alt" data-go="atual">Ver cronograma</button> <button class="alt" data-go="registrar">Registrar estudo</button></div></div></div>';
+return '<div class="panel"><div class="item"><span class="badge a">🎯 CRONOGRAMA PGE-PE</span><div style="margin-top:8px"><b>Começa segunda, 04/01/2027</b> — '+(n===1?'falta 1 dia':'faltam '+n+' dias')+'. São 2h de estudo todos os dias, das 16h às 18h, até a prova (14/02).</div><div class="mut" style="margin-top:6px">Primeiro dia: <b>'+p[1]+'</b> — '+p[2]+'.</div><div style="margin-top:10px"><button class="primary" data-go="atual" style="margin:0">Ver cronograma completo</button></div></div></div>'}
+if(d)return '<div class="panel"><div class="item"><span class="badge a">🎯 HOJE · PGE-PE · 16H ÀS 18H</span><div style="margin-top:8px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:6px">'+d[3]+'</div><div style="margin-top:10px"><a class="lnk" style="margin:0;font-size:1rem" href="'+d[4]+'">Abrir o material de hoje →</a></div><div style="margin-top:10px"><button class="alt" data-go="atual">Ver cronograma</button> <button class="alt" data-go="registrar">Registrar estudo</button></div></div></div>';
 if(t==="2027-02-14")return '<div class="panel"><div class="item"><span class="badge a">🎯 É HOJE!</span><div style="margin-top:8px"><b>Prova da PGE-PE hoje, das 14h às 17h.</b> Leve documento com foto, chegue com antecedência e confie no que você estudou. Boa prova! 🍀</div></div></div>';
 return '<div class="panel"><div class="item"><span class="badge a">🎯 PGE-PE</span><div style="margin-top:8px"><b>Prova realizada em 14/02/2027.</b> Parabéns pelo ciclo de estudos! Quando quiser, monte um novo cronograma.</div><div style="margin-top:10px"><button class="primary" data-go="cron" style="margin:0">Montar novo cronograma</button></div></div></div>'}
 function seedPGE(){try{if(state.pgeSeed)return;state.pgeSeed=1;
@@ -167,7 +167,7 @@ var defs=[["Direito Constitucional",3],["Direito Administrativo",3],["Direito Pr
 defs.forEach(function(d){var s=state.subjects.filter(function(x){return x.name.toLowerCase()===d[0].toLowerCase()})[0];
 if(!s){s={id:uid(),name:d[0],area:"concurso",goal:d[1],color:PAL[state.subjects.length%6]};state.subjects.push(s)}ids[d[0]]=s.id});
 if(!state.exams.some(function(x){return x.date==="2027-02-14"}))state.exams.push({id:uid(),name:"Prova PGE-PE — estágio em Direito",date:"2027-02-14",area:"concurso"});
-if(!state.plan.length){[[0,"Direito Constitucional","19:00",120],[1,"Direito Administrativo","19:00",120],[2,"Direito Processual Civil","19:00",120],[3,"Direito Tributário","19:00",120],[4,"Direito Constitucional","19:00",60],[4,"Direito Administrativo","20:00",60],[5,"Direito Processual Civil","10:00",60],[5,"Direito Tributário","11:00",60],[6,"Revisão e simulados","10:00",120]].forEach(function(b){state.plan.push({id:uid(),day:b[0],subject:ids[b[1]],time:b[2],dur:b[3],done:{}})})}
+if(!state.plan.length){[[0,"Direito Constitucional","16:00",120],[1,"Direito Administrativo","16:00",120],[2,"Direito Processual Civil","16:00",120],[3,"Direito Tributário","16:00",120],[4,"Direito Constitucional","16:00",60],[4,"Direito Administrativo","17:00",60],[5,"Direito Processual Civil","16:00",60],[5,"Direito Tributário","17:00",60],[6,"Revisão e simulados","16:00",120]].forEach(function(b){state.plan.push({id:uid(),day:b[0],subject:ids[b[1]],time:b[2],dur:b[3],done:{}})})}
 save()}catch(e){}}
 
 function inicio(){var m=monday(new Date()),e=addDays(m,6),tw=sum(m,e),S=fs(),goal=S.reduce(function(t,s){return t+(+s.goal||0)},0)*60,today=ymd(new Date()),vals=[],labs=[],ti=-1,days=0,now=new Date(),t0=addDays(now,-29);
@@ -206,14 +206,14 @@ return h+'</div>'}
 
 function cron(){var L=state.plan.filter(function(b){return b.day===cd}).sort(function(a,b){return a.time<b.time?-1:1}),tot=state.plan.length,dn=state.plan.filter(isDone).length,mins=state.plan.reduce(function(t,b){return t+b.dur},0);
 var h='<h1>Cronograma de estudos</h1><p class="sub">Planeje a semana e marque cada bloco concluído. '+(tot?dn+' de '+tot+' blocos feitos · '+fmt(mins)+' planejados.':'')+'</p>';
-h+='<div class="note" style="margin-bottom:12px">🎯 <b>Plano PGE-PE:</b> 2h de estudo todos os dias, de 04/01 a 13/02/2027. Os blocos abaixo são o molde semanal desse plano (você pode excluir e recriar nos seus horários); o <b>tema exato de cada dia</b>, com link para o material, está na aba 🎯 Atual. <button class="alt" data-go="atual">Ver cronograma dia a dia</button></div>';
+h+='<div class="note" style="margin-bottom:12px">🎯 <b>Plano PGE-PE:</b> 2h de estudo todos os dias, das 16h às 18h, de 04/01 a 13/02/2027. Os blocos abaixo são o molde semanal desse plano (você pode excluir e recriar nos seus horários); o <b>tema exato de cada dia</b>, com link para o material, está na aba 🎯 Atual. <button class="alt" data-go="atual">Ver cronograma dia a dia</button></div>';
 h+='<div class="chips">'+DIAS.map(function(d,i){return '<button class="chip" data-cd="'+i+'" aria-pressed="'+(cd===i)+'">'+d+'</button>'}).join("")+'</div><div class="panel">';
 h+=L.length?L.map(function(b){return blocoRow(b,true)}).join(""):'<div class="empty">Nenhum bloco neste dia.</div>';
 h+='</div><h2>Adicionar bloco</h2>';
 if(!state.subjects.length)return h+'<div class="panel empty">Cadastre matérias primeiro.<br><button class="primary" data-go="materias">Ir para Matérias</button></div>';
 h+='<form class="panel" onsubmit="return false"><label for="bs">Matéria</label><select id="bs">'+state.subjects.map(function(s){return '<option value="'+s.id+'">'+ico(s)+' '+esc(s.name)+'</option>'}).join("")+'</select>';
 h+='<label for="bd">Dia da semana</label><select id="bd">'+["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"].map(function(d,i){return '<option value="'+i+'"'+(i===cd?' selected':'')+'>'+d+'</option>'}).join("")+'</select>';
-h+='<div class="two"><div><label for="bt">Horário</label><input type="time" id="bt" value="19:00"></div><div><label for="bm">Duração (min)</label><input type="number" id="bm" value="60" min="10" max="600" step="5" inputmode="numeric"></div></div>';
+h+='<div class="two"><div><label for="bt">Horário</label><input type="time" id="bt" value="16:00"></div><div><label for="bm">Duração (min)</label><input type="number" id="bm" value="60" min="10" max="600" step="5" inputmode="numeric"></div></div>';
 return h+'<button class="primary" id="bsave">Adicionar ao cronograma</button></form>'}
 
 function editais(){var L=ED.filter(function(x){return efil==="todos"||(efil==="recife"&&x.r)||(efil==="previstos"&&x.s==="p")});
@@ -266,7 +266,7 @@ return '<div class="item"><a class="lnk" style="margin:0;font-size:1rem" href="'
 h+='<p class="mut" style="margin:12px 0 0">Material feito a partir do edital e do estilo da prova de estágio da PGE-PE 2025 (mesma banca). Nas questões de treino, tente responder antes de abrir o gabarito comentado.</p></div>';
 var t=ymd(hoje);
 h+='<h2>Cronograma dia a dia · 04/01 a 13/02/2027</h2>';
-h+='<div class="note">🗓️ <b>2h de estudo todos os dias</b>, de segunda 04/01 até a véspera da prova (sábado 13/02): 41 dias, 82h no total.'+(t<"2027-01-04"?' O cronograma <b>começa em 04/01/2027</b> — até lá, aproveite as festas sem culpa.':'')+' Cada dia tem o tema e o link direto para o material. Registre cada estudo na aba Registrar.</div>';
+h+='<div class="note">🗓️ <b>2h de estudo todos os dias, das 16h às 18h</b>, de segunda 04/01 até a véspera da prova (sábado 13/02): 41 dias, 82h no total.'+(t<"2027-01-04"?' O cronograma <b>começa em 04/01/2027</b> — até lá, aproveite as festas sem culpa.':'')+' Cada dia tem o tema e o link direto para o material. Registre cada estudo na aba Registrar.</div>';
 PGESEM.forEach(function(s){var ini=PGE[s[0]][0],fim=PGE[s[1]-1][0],agora=t>=ini&&t<=fim;
 h+='<div class="card'+(agora?' semana-atual':'')+'" style="margin-top:14px"><span class="badge '+(agora?'a':'p')+'">'+s[2].toUpperCase()+(agora?' · VOCÊ ESTÁ AQUI':'')+'</span><div class="mut" style="margin:6px 0 2px">'+s[3]+'</div>';
 for(var i=s[0];i<s[1];i++){var d=PGE[i],dt=parse(d[0]),ehHoje=d[0]===t,passou=d[0]<t;
@@ -304,7 +304,19 @@ if(d.dl){state.logs=state.logs.filter(function(l){return l.id!==d.dl});save();to
 if(d.dp){state.exams=state.exams.filter(function(x){return x.id!==d.dp});save();return render()}
 if(d.ds){var s=subj(d.ds);if(!confirm_("ds"+s.id))return;state.subjects=state.subjects.filter(function(x){return x.id!==s.id});state.logs=state.logs.filter(function(l){return l.subject!==s.id});state.plan=state.plan.filter(function(b){return b.subject!==s.id});save();toast("Matéria excluída.");render()}});
 document.addEventListener("change",function(e){var g=e.target.dataset&&e.target.dataset.g;if(g){subj(g).goal=Math.max(0,+e.target.value||0);save();toast("Meta atualizada ✓")}});
+function migrarHorarioPGE(){try{if(state.pgeHorario16)return;state.pgeHorario16=1;
+var molde=[[0,"direito constitucional","19:00",120,"16:00"],[1,"direito administrativo","19:00",120,"16:00"],[2,"direito processual civil","19:00",120,"16:00"],[3,"direito tributário","19:00",120,"16:00"],[4,"direito constitucional","19:00",60,"16:00"],[4,"direito administrativo","20:00",60,"17:00"],[5,"direito processual civil","10:00",60,"16:00"],[5,"direito tributário","11:00",60,"17:00"],[6,"revisão e simulados","10:00",120,"16:00"]];
+function nome(id){var s=state.subjects.filter(function(x){return x.id===id})[0];return s?s.name.toLowerCase():""}
+function min(t){var p=String(t).split(":");return (+p[0])*60+(+p[1]||0)}
+var alvos=state.plan.filter(function(b){return molde.some(function(m){return b.day===m[0]&&nome(b.subject)===m[1]&&b.time===m[2]&&+b.dur===m[3]})});
+alvos.forEach(function(b){var m=molde.filter(function(x){return b.day===x[0]&&nome(b.subject)===x[1]&&b.time===x[2]&&+b.dur===x[3]})[0];
+var ini=min(m[4]),fim=ini+(+b.dur);
+var conflito=state.plan.some(function(o){return o!==b&&alvos.indexOf(o)<0&&o.day===b.day&&min(o.time)<fim&&min(o.time)+(+o.dur)>ini});
+if(!conflito)b.time=m[4]});
+save()}catch(e){}}
+
 seedPGE();
+migrarHorarioPGE();
 render();
 </script>
 </body>
