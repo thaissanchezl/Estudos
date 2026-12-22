@@ -335,7 +335,7 @@ var st=streak(),h=chips()+'<div class="saudacao">'+avatarThais()+'<div><h1>Olá,
 h+='<div class="hero"><div class="hero-flex"><div style="flex:1;min-width:200px"><div class="big">'+fmt(tw)+(goal?'<small>de '+fmt(goal)+'</small>':'')+'</div><p>'+(goal?(tw>=goal?'Meta da semana batida! 🎉':'Faltam '+fmt(goal-tw)+' para a meta.'):'Defina metas em Matérias para acompanhar.')+'</p>'+(goal?'<div class="bar"><i style="width:'+Math.min(100,tw/goal*100)+'%"></i></div>':'')+'<div class="pill"><span class="flame">🔥</span> '+st+(st===1?' dia':' dias')+' seguidos</div></div>'+arteFase()+'</div></div>'+dicaCard();
 var hj=state.plan.filter(function(b){return b.day===ti}).sort(function(a,b){return a.time<b.time?-1:1});
 h+='<h2>Hoje no cronograma</h2>'+pgeCard()+(hj.length?'<div class="panel" style="margin-top:12px"><div class="grp">Blocos semanais de hoje</div>'+hj.map(function(b){return blocoRow(b,false)}).join("")+'<button class="alt" data-go="cron">Abrir cronograma semanal</button></div>':'');
-h+=provas()+selosCard()+'<div class="grid c2"><div><h2>Por dia</h2><div class="panel">'+bars(vals,labs,ti)+'</div></div><div><h2>Metas por matéria</h2><div class="panel">';
+h+=provas()+selosCard()+desempenhoCard()+'<div class="grid c2"><div><h2>Por dia</h2><div class="panel">'+bars(vals,labs,ti)+'</div></div><div><h2>Metas por matéria</h2><div class="panel">';
 if(!S.length)h+='<div class="empty">Nenhuma matéria aqui ainda.<br><button class="primary" data-go="materias">Adicionar matéria</button></div>';
 else h+=S.map(function(s){var t=sum(m,e,s.id),g=(+s.goal||0)*60;
 var di=discInfo(s.name),cor=di?di.c:s.color;return '<div class="subj"><div class="row"><span class="name">'+(arteDisc(s.name,"disc-thumb")||'<span class="disc-ico" style="--c:'+cor+'">'+ico(s)+'</span>')+'<b>'+esc(s.name)+'</b></span><span class="mut">'+fmt(t)+(g?' / '+fmt(g):'')+'</span></div><div class="bar"><i style="--c:'+cor+';width:'+(g?Math.min(100,t/g*100):(t?100:0))+'%"></i></div></div>'}).join("");
@@ -398,6 +398,20 @@ h+='<div class="two"><div><label for="pd">Data</label><input type="date" id="pd"
 if(state.exams.length)h+='<div class="panel" style="margin-top:12px">'+state.exams.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(x){return '<div class="item row"><div><b>'+AREAS[x.area].i+' '+esc(x.name)+'</b><div class="mut">'+parse(x.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})+'</div></div><button class="ghost" data-dp="'+x.id+'">Excluir</button></div>'}).join("")+'</div>';
 return h}
 
+
+var DISC_SLUGS=[["constitucional","⚖️ Direito Constitucional"],["administrativo","🏛️ Direito Administrativo"],["processual-civil","📄 Direito Processual Civil"],["tributario","💰 Direito Tributário"],["financeiro","🧾 Direito Financeiro"],["civil","📘 Direito Civil"],["empresarial","🏢 Direito Empresarial"],["trabalho","👷 Direito do Trabalho"],["processual-do-trabalho","⚒️ Direito Processual do Trabalho"]];
+function desempenhoLer(){try{return (JSON.parse(localStorage.getItem("controle-estudos-desempenho-v1"))||{r:[]}).r}catch(e){return[]}}
+function desempenhoDisc(slug){var n=0,a=0;desempenhoLer().forEach(function(x){if(x[1]===slug){n++;a+=x[2]}});return{n:n,a:a,pct:n?Math.round(a/n*100):null}}
+function nivelDesempenho(n,pct){if(!n)return"⚪ a começar";if(n<10)return"🌱 aquecendo";if(pct>=70)return"🟢 mandando bem";if(pct>=50)return"🟡 no caminho";return"🔴 precisa de atenção"}
+function desempenhoLinha(slug){var d=desempenhoDisc(slug);return nivelDesempenho(d.n,d.pct)+(d.n?' · '+d.pct+'% ('+d.a+'/'+d.n+' questões)':' · nenhuma questão ainda')}
+function desempenhoCard(){var r=desempenhoLer(),n=r.length,a=r.reduce(function(s,x){return s+x[2]},0);
+var corpo=n?('<b>'+a+' acertos em '+n+' questões</b> ('+Math.round(a/n*100)+'% de aproveitamento). Veja em qual matéria você está bem e o gráfico da sua evolução.')
+:'Responda questões nos simulados de cada matéria, com correção na hora, e acompanhe aqui onde você está bem. 📝';
+return '<h2>📈 Meu desempenho nos simulados</h2><div class="panel"><p style="margin:0 0 10px">'+corpo+'</p><a class="lnk" style="margin:0" href="conteudo/desempenho.html">Ver desempenho por matéria e gráfico →</a></div>'}
+function desempenhoSecao(){var h='<h2>📈 Meu desempenho por matéria</h2><div class="panel">'
++DISC_SLUGS.map(function(d){var st=desempenhoDisc(d[0]),di=discInfo(d[1]);
+return '<div class="subj"><div class="row"><span class="name">'+arteDisc(d[1],"disc-thumb")+'<b>'+d[1]+'</b></span><span class="mut">'+desempenhoLinha(d[0])+'</span></div><div class="bar"><i style="--c:'+(di?di.c:'#8b5cf6')+';width:'+(st.pct||0)+'%"></i></div></div>'}).join("")
++'<p class="mut" style="margin:12px 0 0">🟢 70% ou mais · 🟡 50–69% · 🔴 abaixo de 50% · 🌱 menos de 10 questões. <a class="lnk" style="margin:0" href="conteudo/desempenho.html">Ver gráfico de evolução →</a></p></div>';return h}
 function atual(){
 var prova=new Date(2027,1,14),hoje=new Date();hoje=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
 var dias=Math.round((prova-hoje)/864e5);
@@ -411,18 +425,19 @@ var DISC=[["Direito Constitucional",10,20,1],["Direito Administrativo",10,20,1],
 h+='<h2>Disciplinas e peso na prova</h2><div class="panel">'+DISC.map(function(d){
 var di=discInfo(d[0]);return '<div class="subj"><div class="row"><span class="name">'+arteDisc(d[0],"disc-thumb")+'<b>'+d[0]+'</b>'+(d[3]?' <span class="badge a">PRIORIDADE</span>':'')+'</span><span class="mut">'+d[1]+' questões · '+d[2]+' pontos</span></div><div class="bar"><i style="--c:'+di.c+';width:'+(d[2]/20*100)+'%"></i></div></div>'}).join("");
 h+='<p class="mut" style="margin:12px 0 0">As 4 disciplinas prioritárias somam 40 questões e <b>80 dos 100 pontos</b> — é nelas que a aprovação se decide. As outras 5 valem 4 pontos cada: revisão de lei seca e questões resolve.</p></div>';
-var CONTEUDO=[["🔍 Análise da banca IGEDUC","conteudo/banca-igeduc.html","Como a banca escreve as questões, o que caiu na PGE-PE 2025 e a projeção para a sua prova"],
-["⚖️ Direito Constitucional","conteudo/constitucional.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
-["🏛️ Direito Administrativo","conteudo/administrativo.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
-["📄 Direito Processual Civil","conteudo/processual-civil.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
-["💰 Direito Tributário","conteudo/tributario.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
-["🧾 Direito Financeiro","conteudo/financeiro.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
-["📘 Direito Civil","conteudo/civil.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
-["🏢 Direito Empresarial","conteudo/empresarial.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
-["👷 Direito do Trabalho","conteudo/trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
-["⚒️ Direito Processual do Trabalho","conteudo/processual-do-trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"]];
-h+='<h2>📚 Conteúdo direcionado (banca IGEDUC)</h2><div class="grid c2">'+CONTEUDO.map(function(c){
-var di=discInfo(c[0]);return '<div class="card conteudo-card" style="--c:'+(di?di.c:'#8b5cf6')+'">'+arteDisc(c[0],"arte-disc")+'<a class="lnk" style="margin:0" href="'+c[1]+'">'+c[0]+' →</a><div class="mut" style="margin-top:4px">'+c[2]+'</div></div>'}).join("")+'</div><div class="panel" style="margin-top:14px">';
+var CONTEUDO=[["🔍 Análise da banca IGEDUC","conteudo/banca-igeduc.html","Como a banca escreve as questões, o que caiu na PGE-PE 2025 e a projeção para a sua prova",""],
+["⚖️ Direito Constitucional","conteudo/constitucional.html","10 questões · 20 pontos — apostila completa + simulado com 100 questões e correção na hora","constitucional"],
+["🏛️ Direito Administrativo","conteudo/administrativo.html","10 questões · 20 pontos — apostila completa + simulado com 100 questões e correção na hora","administrativo"],
+["📄 Direito Processual Civil","conteudo/processual-civil.html","10 questões · 20 pontos — apostila completa + simulado com 100 questões e correção na hora","processual-civil"],
+["💰 Direito Tributário","conteudo/tributario.html","10 questões · 20 pontos — apostila completa + simulado com 100 questões e correção na hora","tributario"],
+["🧾 Direito Financeiro","conteudo/financeiro.html","4 questões · 4 pontos — apostila completa + simulado com 100 questões e correção na hora","financeiro"],
+["📘 Direito Civil","conteudo/civil.html","4 questões · 4 pontos — apostila completa + simulado com 100 questões e correção na hora","civil"],
+["🏢 Direito Empresarial","conteudo/empresarial.html","4 questões · 4 pontos — apostila completa + simulado com 100 questões e correção na hora","empresarial"],
+["👷 Direito do Trabalho","conteudo/trabalho.html","4 questões · 4 pontos — apostila completa + simulado com 100 questões e correção na hora","trabalho"],
+["⚒️ Direito Processual do Trabalho","conteudo/processual-do-trabalho.html","4 questões · 4 pontos — apostila completa + simulado com 100 questões e correção na hora","processual-do-trabalho"]];
+h+='<h2>📚 Apostilas e simulados por matéria</h2><div class="grid c2">'+CONTEUDO.map(function(c){
+var di=discInfo(c[0]);var extra=c[3]?('<div style="margin-top:8px"><a class="lnk" style="margin:0" href="conteudo/simulado.html?d='+c[3]+'">📝 Simulado · 100 questões →</a></div><div class="mut" style="margin-top:6px">'+desempenhoLinha(c[3])+'</div>'):'';
+return '<div class="card conteudo-card" style="--c:'+(di?di.c:'#8b5cf6')+'">'+arteDisc(c[0],"arte-disc")+'<a class="lnk" style="margin:0" href="'+c[1]+'">'+c[0]+' →</a><div class="mut" style="margin-top:4px">'+c[2]+'</div>'+extra+'</div>'}).join("")+'</div>'+desempenhoSecao()+'<div class="panel" style="margin-top:14px">';
 h+='<p class="mut" style="margin:12px 0 0">Material feito a partir do edital e do estilo da prova de estágio da PGE-PE 2025 (mesma banca). Nas questões de treino, tente responder antes de abrir o gabarito comentado.</p></div>';
 var t=ymd(hoje);
 h+='<h2>Cronograma dia a dia · 04/01 a 13/02/2027</h2>';

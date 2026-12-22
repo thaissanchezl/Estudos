@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Meu desempenho · Meu Estudo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9d5ff">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fdf4fb;--surface:#fff;--ink:#35224d;--muted:#7a6b8c;--line:#f0e0f4;--track:#f3e9f8;--soft:#f1e8fd;--ac:#7c5cd6;--ac2:#ec4899;--grad:linear-gradient(120deg,#8b5cf6,#ec4899);--sh-sm:0 4px 16px rgba(139,92,246,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1126;--surface:#271b38;--ink:#f7eefc;--muted:#bfa9d4;--line:#3c2a55;--track:#34244c;--soft:#372a52;--sh-sm:0 4px 16px rgba(0,0,0,.3)}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(560px 380px at -10% -5%,rgba(249,168,212,.32),transparent 60%),radial-gradient(620px 420px at 110% 0%,rgba(147,197,253,.26),transparent 60%),var(--bg);background-attachment:fixed}
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
+.bar-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.3rem;flex:none;box-shadow:var(--sh-sm)}
+.brand b{display:block;font-weight:800;line-height:1.1}.brand small{color:var(--muted);font-size:.75rem}
+.voltar{margin-left:auto;background:var(--grad);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:99px;font-size:.88rem;white-space:nowrap;box-shadow:0 6px 16px rgba(236,72,153,.32)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 70px;animation:entra .38s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:1.6rem;line-height:1.2;font-weight:800;margin:10px 0 6px;letter-spacing:-.02em}
+h1::after{content:"";display:block;width:88px;height:6px;border-radius:6px;margin-top:12px;background:var(--grad)}
+h2{font-size:1.15rem;font-weight:800;margin:30px 0 10px;padding-left:14px;border-left:6px solid var(--ac)}
+.mut{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh-sm);margin:16px 0}
+.resumo{display:flex;gap:12px;flex-wrap:wrap}
+.resumo .cx{flex:1;min-width:130px;background:var(--soft);border-radius:18px;padding:14px;text-align:center}
+.resumo .cx b{display:block;font-size:1.7rem;line-height:1.1}
+.resumo .cx span{color:var(--muted);font-size:.82rem;font-weight:700}
+.disc{padding:12px 0;border-bottom:1px solid var(--line)}
+.disc:last-child{border-bottom:0}
+.disc .row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.disc a{color:var(--ink);font-weight:800;text-decoration:none}
+.barra{height:12px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:8px}
+.barra i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.nivel{font-weight:800;font-size:.85rem;white-space:nowrap}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+.legenda{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:8px}
+.legenda i{display:inline-block;width:22px;height:4px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.vazio{text-align:center;padding:26px 18px}
+.vazio .big{font-size:2.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips a{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700;font-size:.88rem;text-decoration:none}
+.rodape{color:var(--muted);font-size:.85rem;margin-top:30px;text-align:center}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar-in"><div class="logo">📈</div><div class="brand"><b>Meu Estudo</b><small>Desempenho nos simulados</small></div><a class="voltar" href="../">← Voltar ao app</a></div></header>
+<main id="app"></main>
+<script>
+var DISCS=[
+["constitucional","⚖️ Direito Constitucional","#8b5cf6"],
+["administrativo","🏛️ Direito Administrativo","#ec4899"],
+["processual-civil","📄 Direito Processual Civil","#0891b2"],
+["tributario","💰 Direito Tributário","#d97706"],
+["financeiro","🧾 Direito Financeiro","#059669"],
+["civil","📘 Direito Civil","#2563eb"],
+["empresarial","🏢 Direito Empresarial","#ea580c"],
+["trabalho","👷 Direito do Trabalho","#e11d48"],
+["processual-do-trabalho","⚒️ Direito Processual do Trabalho","#0d9488"]];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ler(){try{return (JSON.parse(localStorage.getItem("controle-estudos-desempenho-v1"))||{r:[]}).r}catch(e){return[]}}
+function nivel(n,pct){
+  if(!n)return["⚪","a começar"];
+  if(n<10)return["🌱","aquecendo"];
+  if(pct>=70)return["🟢","mandando bem"];
+  if(pct>=50)return["🟡","no caminho"];
+  return["🔴","precisa de atenção"];
+}
+var filtro="";
+function grafico(resps){
+  var dados=resps.filter(function(x){return !filtro||x[1]===filtro}).slice().sort(function(a,b){return a[0]-b[0]});
+  if(dados.length<2)return '<div class="panel vazio"><div class="big">🌱</div><p><b>Seu gráfico nasce aqui!</b></p><p class="mut">Responda algumas questões nos simulados e volte para ver sua evolução dia a dia.</p></div>';
+  var porDia={};
+  dados.forEach(function(x){var d=new Date(x[0]);var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();porDia[k]=porDia[k]||{n:0,a:0,ts:x[0]};porDia[k].n++;porDia[k].a+=x[2]});
+  var dias=Object.keys(porDia).map(function(k){return porDia[k]}).sort(function(a,b){return a.ts-b.ts});
+  var W=720,H=280,P={l:44,r:16,t:16,b:36};
+  var iw=W-P.l-P.r,ih=H-P.t-P.b;
+  function X(i){return dias.length===1?P.l+iw/2:P.l+iw*i/(dias.length-1)}
+  function Y(p){return P.t+ih*(1-p/100)}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Gráfico de evolução do percentual de acertos">';
+  [0,25,50,75,100].forEach(function(p){
+    s+='<line x1="'+P.l+'" y1="'+Y(p)+'" x2="'+(W-P.r)+'" y2="'+Y(p)+'" stroke="var(--line)" stroke-width="1"/>'
+      +'<text x="'+(P.l-8)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+p+'%</text>';
+  });
+  s+='<line x1="'+P.l+'" y1="'+Y(50)+'" x2="'+(W-P.r)+'" y2="'+Y(50)+'" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 5"/>';
+  var cumN=0,cumA=0,ptsDia=[],ptsCum=[];
+  dias.forEach(function(d,i){cumN+=d.n;cumA+=d.a;ptsDia.push([X(i),Y(d.a/d.n*100)]);ptsCum.push([X(i),Y(cumA/cumN*100)])});
+  function linha(pts,cor,larg){return '<polyline fill="none" stroke="'+cor+'" stroke-width="'+larg+'" stroke-linejoin="round" stroke-linecap="round" points="'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")+'"/>'}
+  s+=linha(ptsDia,"#f59e0b",2.5)+linha(ptsCum,"#8b5cf6",3.5);
+  dias.forEach(function(d,i){
+    var dt=new Date(d.ts);
+    s+='<circle cx="'+ptsCum[i][0]+'" cy="'+ptsCum[i][1]+'" r="4.5" fill="#8b5cf6" stroke="#fff" stroke-width="2"><title>'+dt.toLocaleDateString("pt-BR")+': '+d.a+'/'+d.n+' no dia</title></circle>';
+    if(dias.length<=14||i%Math.ceil(dias.length/10)===0||i===dias.length-1)
+      s+='<text x="'+X(i)+'" y="'+(H-12)+'" text-anchor="middle" font-size="11.5" fill="var(--muted)">'+dt.getDate()+"/"+(dt.getMonth()+1)+'</text>';
+  });
+  s+='</svg>';
+  s+='<div class="legenda"><span><i style="background:#8b5cf6"></i>% acumulado</span><span><i style="background:#f59e0b"></i>% de cada dia</span><span>tracejado = 50% (nota de corte da prova)</span></div>';
+  return '<div class="panel">'+s+'</div>';
+}
+function render(){
+  var r=ler();
+  var total=r.length,acertos=r.reduce(function(s,x){return s+x[2]},0);
+  var pct=total?Math.round(acertos/total*100):null;
+  var h='<h1>📈 Meu desempenho</h1><p class="mut">Cada questão respondida nos simulados entra aqui, para você enxergar onde está bem e onde precisa reforçar. 💜</p>';
+  if(!total){
+    h+='<div class="panel vazio"><div class="big">🚀</div><p><b>Faça seu primeiro simulado!</b></p><p class="mut">Escolha uma matéria, responda as questões com correção na hora e volte aqui para acompanhar sua evolução.</p></div>';
+  }else{
+    h+='<div class="resumo"><div class="cx"><b>'+total+'</b><span>questões respondidas</span></div>'
+      +'<div class="cx"><b>'+acertos+'</b><span>acertos</span></div>'
+      +'<div class="cx"><b>'+pct+'%</b><span>de aproveitamento</span></div></div>';
+  }
+  h+='<h2>Por matéria</h2><div class="panel">';
+  DISCS.forEach(function(d){
+    var rs=r.filter(function(x){return x[1]===d[0]});
+    var n=rs.length,a=rs.reduce(function(s,x){return s+x[2]},0);
+    var p=n?Math.round(a/n*100):null,nv=nivel(n,p);
+    h+='<div class="disc"><div class="row"><a href="simulado.html?d='+d[0]+'">'+esc(d[1])+'</a>'
+      +'<span class="nivel">'+nv[0]+' '+nv[1]+(n?' · '+p+'% ('+a+'/'+n+')':'')+'</span></div>'
+      +'<div class="barra"><i style="width:'+(p||0)+'%;background:'+d[2]+'"></i></div></div>';
+  });
+  h+='</div>';
+  h+='<h2>Evolução ao longo dos estudos</h2>';
+  h+='<label class="mut" for="filtro">Mostrar: </label><select id="filtro"><option value="">Todas as matérias</option>'
+    +DISCS.map(function(d){return '<option value="'+d[0]+'"'+(filtro===d[0]?' selected':'')+'>'+esc(d[1])+'</option>'}).join("")+'</select>';
+  h+=grafico(r);
+  h+='<div class="chips">'+DISCS.map(function(d){return '<a href="simulado.html?d='+d[0]+'">📝 '+esc(d[1].replace(/^\S+\s/,""))+'</a>'}).join("")+'</div>';
+  h+='<p class="rodape">Desempenho calculado das suas respostas nos simulados, salvo neste aparelho.</p>';
+  document.getElementById("app").innerHTML=h;
+  document.getElementById("filtro").onchange=function(e){filtro=e.target.value;render()};
+}
+render();
+</script>
+</body>
+</html>

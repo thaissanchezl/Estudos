@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Simulado · Meu Estudo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9d5ff">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#fdf4fb;--surface:#fff;--ink:#35224d;--muted:#7a6b8c;--line:#f0e0f4;--track:#f3e9f8;--soft:#f1e8fd;--pink:#fbcfe8;--lilac:#ddd6fe;--ac:#7c5cd6;--ac2:#ec4899;--grad:linear-gradient(120deg,#8b5cf6,#ec4899);--sh:0 10px 30px rgba(139,92,246,.14);--sh-sm:0 4px 16px rgba(139,92,246,.10);--ok:#059669;--okbg:#d1fae5;--bad:#dc2626;--badbg:#fee2e2;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1126;--surface:#271b38;--ink:#f7eefc;--muted:#bfa9d4;--line:#3c2a55;--track:#34244c;--soft:#372a52;--pink:#6d2c52;--lilac:#46356e;--sh:0 10px 30px rgba(0,0,0,.35);--sh-sm:0 4px 16px rgba(0,0,0,.3);--okbg:#064e3b;--badbg:#5b1a1a}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(560px 380px at -10% -5%,rgba(249,168,212,.32),transparent 60%),radial-gradient(620px 420px at 110% 0%,rgba(147,197,253,.26),transparent 60%),var(--bg);background-attachment:fixed}
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
+.bar-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.3rem;flex:none;box-shadow:var(--sh-sm)}
+.brand b{display:block;font-weight:800;line-height:1.1}.brand small{color:var(--muted);font-size:.75rem}
+.voltar{margin-left:auto;background:var(--grad);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:99px;font-size:.88rem;white-space:nowrap;box-shadow:0 6px 16px rgba(236,72,153,.32)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 70px;animation:entra .38s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:1.6rem;line-height:1.2;font-weight:800;margin:10px 0 6px;letter-spacing:-.02em}
+h1::after{content:"";display:block;width:88px;height:6px;border-radius:6px;margin-top:12px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.mut{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh-sm);margin:16px 0}
+.modos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.modos button,.btn{background:var(--soft);color:var(--ink);border:1.5px solid var(--line);padding:10px 16px;border-radius:99px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:transform .13s}
+.modos button:active,.btn:active{transform:scale(.96)}
+.modos button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(236,72,153,.32)}
+select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;max-width:100%}
+.placar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-weight:800}
+.placar .ok{color:var(--ok)}.placar .bad{color:var(--bad)}
+.barra{height:12px;background:var(--track);border-radius:99px;overflow:hidden;margin:12px 0}
+.barra i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .3s}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh-sm);margin:16px 0}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;font-weight:700;margin-bottom:10px}
+.qmeta .tema{background:var(--soft);border-radius:99px;padding:3px 11px;color:var(--ink)}
+.enun{font-size:1.02rem;margin:6px 0 14px}
+.alt{display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:12px 15px;margin:8px 0;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.alt:hover:not(:disabled){border-color:var(--ac);transform:translateX(3px)}
+.alt .letra{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.alt:disabled{cursor:default;opacity:.92}
+.alt.certa{border-color:var(--ok);background:var(--okbg)}
+.alt.certa .letra{background:var(--ok);color:#fff}
+.alt.errada{border-color:var(--bad);background:var(--badbg)}
+.alt.errada .letra{background:var(--bad);color:#fff}
+.feedback{border-radius:16px;padding:14px 16px;margin-top:14px;display:none}
+.feedback.mostra{display:block;animation:entra .3s ease both}
+.feedback.ok{background:var(--okbg)}
+.feedback.bad{background:var(--badbg)}
+.feedback b.t{display:block;margin-bottom:4px}
+.navq{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn.grad{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(236,72,153,.32)}
+.btn:disabled{opacity:.45;cursor:default}
+.fim{text-align:center}
+.fim .big{font-size:2.6rem;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips a{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700;font-size:.88rem;text-decoration:none}
+.rodape{color:var(--muted);font-size:.85rem;margin-top:30px;text-align:center}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar-in"><div class="logo">📝</div><div class="brand"><b>Meu Estudo</b><small>Simulado · banca IGEDUC</small></div><a class="voltar" href="../">← Voltar ao app</a></div></header>
+<main id="app"></main>
+<script>
+var DISCS={
+"constitucional":{nome:"⚖️ Direito Constitucional",ac:"#8b5cf6",peso:"10 questões · 20 pontos"},
+"administrativo":{nome:"🏛️ Direito Administrativo",ac:"#ec4899",peso:"10 questões · 20 pontos"},
+"processual-civil":{nome:"📄 Direito Processual Civil",ac:"#0891b2",peso:"10 questões · 20 pontos"},
+"tributario":{nome:"💰 Direito Tributário",ac:"#d97706",peso:"10 questões · 20 pontos"},
+"financeiro":{nome:"🧾 Direito Financeiro",ac:"#059669",peso:"4 questões · 4 pontos"},
+"civil":{nome:"📘 Direito Civil",ac:"#2563eb",peso:"4 questões · 4 pontos"},
+"empresarial":{nome:"🏢 Direito Empresarial",ac:"#ea580c",peso:"4 questões · 4 pontos"},
+"trabalho":{nome:"👷 Direito do Trabalho",ac:"#e11d48",peso:"4 questões · 4 pontos"},
+"processual-do-trabalho":{nome:"⚒️ Direito Processual do Trabalho",ac:"#0d9488",peso:"4 questões · 4 pontos"}};
+var slug=new URLSearchParams(location.search).get("d")||"constitucional";
+if(!DISCS[slug])slug="constitucional";
+var info=DISCS[slug];
+document.body.style.setProperty("--ac",info.ac);
+document.title="Simulado — "+info.nome.replace(/^\S+\s/,"")+" · Meu Estudo";
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lerDesempenho(){try{return JSON.parse(localStorage.getItem("controle-estudos-desempenho-v1"))||{r:[]}}catch(e){return{r:[]}}}
+function registrar(ok,tema){try{var d=lerDesempenho();d.r.push([Date.now(),slug,ok?1:0,tema]);localStorage.setItem("controle-estudos-desempenho-v1",JSON.stringify(d))}catch(e){}}
+function statsDisc(){var d=lerDesempenho(),n=0,a=0;d.r.forEach(function(x){if(x[1]===slug){n++;a+=x[2]}});return{n:n,a:a,pct:n?Math.round(a/n*100):null}}
+var BANCO=null, fila=[], pos=0, respostas={}, modo="todas", temaSel="";
+function embaralhar(arr){arr=arr.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+function montarFila(){
+  var qs=BANCO.questoes.map(function(q,i){return{i:i,q:q}});
+  if(temaSel)qs=qs.filter(function(x){return x.q.tema===temaSel});
+  if(modo==="erradas"){
+    var erradas={};Object.keys(respostas).forEach(function(k){if(!respostas[k].ok)erradas[k]=1});
+    qs=qs.filter(function(x){return erradas[x.i]});
+  }
+  fila=embaralhar(qs);
+  if(modo==="20")fila=fila.slice(0,20);
+  if(modo==="10")fila=fila.slice(0,10);
+  pos=0;respostas={};
+}
+function placar(){var n=Object.keys(respostas).length,a=0;Object.keys(respostas).forEach(function(k){if(respostas[k].ok)a++});return{n:n,a:a}}
+function telaInicial(){
+  var st=statsDisc();
+  var temas=[];BANCO.questoes.forEach(function(q){if(temas.indexOf(q.tema)<0)temas.push(q.tema)});
+  var h='<h1>Simulado — '+esc(info.nome)+'</h1>';
+  h+='<p class="mut">'+info.peso+' na prova · '+BANCO.questoes.length+' questões de treino no estilo da banca IGEDUC. Marque a alternativa e a correção sai na hora, com comentário. 💜</p>';
+  h+='<div class="panel"><b>Seu desempenho nesta matéria:</b> '+(st.n?st.a+' acertos em '+st.n+' questões respondidas ('+st.pct+'%)':'nenhuma questão respondida ainda — bora começar! 🚀')+'</div>';
+  h+='<div class="panel"><b>Como você quer treinar?</b><div class="modos" id="modos">'
+    +'<button data-m="10">⚡ 10 questões</button><button data-m="20">🔥 20 questões</button><button data-m="todas">🏆 Todas ('+BANCO.questoes.length+')</button></div>'
+    +'<label class="mut" for="tema">Tema (opcional): </label><select id="tema"><option value="">Todos os temas</option>'
+    +temas.map(function(t){return '<option'+(t===temaSel?' selected':'')+'>'+esc(t)+'</option>'}).join("")+'</select>'
+    +'<div style="margin-top:14px"><button class="btn grad" id="comecar">Começar o simulado →</button></div></div>';
+  h+='<div class="chips"><a href="'+slug+'.html">📚 Apostila da matéria</a><a href="desempenho.html">📈 Meu desempenho</a></div>';
+  h+='<p class="rodape">Questões autorais de treino, no estilo da banca IGEDUC — não são questões de provas anteriores.</p>';
+  document.getElementById("app").innerHTML=h;
+  var botoes=document.querySelectorAll("#modos button");
+  botoes.forEach(function(b){b.classList.toggle("on",b.dataset.m===modo);b.onclick=function(){modo=b.dataset.m;botoes.forEach(function(x){x.classList.toggle("on",x===b)})}});
+  document.getElementById("tema").onchange=function(e){temaSel=e.target.value};
+  document.getElementById("comecar").onclick=function(){montarFila();if(!fila.length){alert("Nenhuma questão neste filtro.");return}telaQuestao()};
+}
+function telaQuestao(){
+  var item=fila[pos],q=item.q,p=placar(),resp=respostas[item.i];
+  var letras=["A","B","C","D","E"];
+  var h='<h1 style="font-size:1.3rem">'+esc(info.nome)+'</h1>';
+  h+='<div class="placar"><span>Questão '+(pos+1)+' de '+fila.length+'</span><span class="ok">✓ '+p.a+' acertos</span><span class="bad">✗ '+(p.n-p.a)+' erros</span>'+(p.n?'<span>'+Math.round(p.a/p.n*100)+'%</span>':'')+'</div>';
+  h+='<div class="barra"><i style="width:'+(p.n/fila.length*100)+'%"></i></div>';
+  h+='<div class="qcard"><div class="qmeta"><span class="tema">'+esc(q.tema)+'</span><span>questão '+(item.i+1)+' do banco</span></div>';
+  h+='<p class="enun">'+esc(q.enunciado)+'</p><div id="alts">';
+  q.alternativas.forEach(function(alt,j){
+    var cls="alt";
+    if(resp){if(j===q.gabarito)cls+=" certa";else if(j===resp.marcada)cls+=" errada"}
+    h+='<button class="'+cls+'" data-j="'+j+'"'+(resp?" disabled":"")+'><span class="letra">'+letras[j]+'</span><span>'+esc(alt)+'</span></button>';
+  });
+  h+='</div>';
+  if(resp){
+    h+='<div class="feedback mostra '+(resp.ok?"ok":"bad")+'"><b class="t">'+(resp.ok?"🎉 Isso aí, acertou!":"💡 Não foi dessa vez — gabarito: "+letras[q.gabarito])+'</b>'+esc(q.comentario)+'</div>';
+  }
+  h+='<div class="navq"><button class="btn" id="voltar"'+(pos===0?" disabled":"")+'>← Anterior</button>'
+    +(pos<fila.length-1?'<button class="btn grad" id="proxima">Próxima →</button>':'<button class="btn grad" id="proxima">Ver resultado 🏁</button>')
+    +'</div></div>';
+  h+='<div class="chips"><a href="'+slug+'.html">📚 Apostila</a><a href="desempenho.html">📈 Desempenho</a><a href="#" id="sair">↩ Trocar modo</a></div>';
+  document.getElementById("app").innerHTML=h;
+  window.scrollTo(0,0);
+  document.querySelectorAll("#alts .alt").forEach(function(b){
+    b.onclick=function(){
+      var j=+b.dataset.j,ok=j===q.gabarito;
+      respostas[item.i]={marcada:j,ok:ok};
+      registrar(ok,q.tema);
+      telaQuestao();
+    };
+  });
+  document.getElementById("voltar").onclick=function(){if(pos>0){pos--;telaQuestao()}};
+  document.getElementById("proxima").onclick=function(){if(pos<fila.length-1){pos++;telaQuestao()}else telaFim()};
+  document.getElementById("sair").onclick=function(e){e.preventDefault();telaInicial()};
+}
+function telaFim(){
+  var p=placar(),pct=p.n?Math.round(p.a/p.n*100):0;
+  var msg=pct>=80?"🌟 Desempenho de aprovada!":pct>=60?"💪 Muito bem, no caminho!":pct>=40?"🌱 Evoluindo — revisa a apostila e tenta de novo":"📚 Bora reler a apostila e refazer as erradas";
+  var h='<div class="panel fim"><div class="mut">Resultado do simulado</div><div class="big">'+p.a+'/'+p.n+'</div>'
+    +'<div style="font-weight:800;font-size:1.2rem">'+pct+'% de acerto</div><p>'+msg+'</p>'
+    +'<div class="modos" style="justify-content:center">'
+    +(p.a<p.n?'<button id="erradas">🔁 Refazer só as erradas</button>':'')
+    +'<button id="denovo">🔀 Novo simulado</button></div></div>';
+  h+='<div class="chips"><a href="'+slug+'.html">📚 Apostila da matéria</a><a href="desempenho.html">📈 Meu desempenho e gráfico</a></div>';
+  document.getElementById("app").innerHTML=h;
+  window.scrollTo(0,0);
+  var be=document.getElementById("erradas");
+  if(be)be.onclick=function(){var antes=respostas;modo="erradas";montarFila();respostas={};if(fila.length)telaQuestao()};
+  document.getElementById("denovo").onclick=function(){modo="20";telaInicial()};
+}
+var s=document.createElement("script");
+s.src="questoes-"+slug+".js";
+s.onload=function(){BANCO=window.BANCO_QUESTOES;telaInicial()};
+s.onerror=function(){document.getElementById("app").innerHTML='<div class="panel">Não consegui carregar o banco de questões desta matéria. <a href="../">Voltar ao app</a></div>'};
+document.head.appendChild(s);
+</script>
+</body>
+</html>
