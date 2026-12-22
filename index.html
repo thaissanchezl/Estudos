@@ -233,6 +233,19 @@ var DISC=[["Direito Constitucional",10,20,1],["Direito Administrativo",10,20,1],
 h+='<h2>Disciplinas e peso na prova</h2><div class="panel">'+DISC.map(function(d){
 return '<div class="subj"><div class="row"><span class="name"><b>'+d[0]+'</b>'+(d[3]?' <span class="badge a">PRIORIDADE</span>':'')+'</span><span class="mut">'+d[1]+' questões · '+d[2]+' pontos</span></div><div class="bar"><i style="--c:'+(d[3]?'#c94a85':'#a38ae0')+';width:'+(d[2]/20*100)+'%"></i></div></div>'}).join("");
 h+='<p class="mut" style="margin:12px 0 0">As 4 disciplinas prioritárias somam 40 questões e <b>80 dos 100 pontos</b> — é nelas que a aprovação se decide. As outras 5 valem 4 pontos cada: revisão de lei seca e questões resolve.</p></div>';
+var CONTEUDO=[["🔍 Análise da banca IGEDUC","conteudo/banca-igeduc.html","Como a banca escreve as questões, o que caiu na PGE-PE 2025 e a projeção para a sua prova"],
+["⚖️ Direito Constitucional","conteudo/constitucional.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
+["🏛️ Direito Administrativo","conteudo/administrativo.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
+["📄 Direito Processual Civil","conteudo/processual-civil.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
+["💰 Direito Tributário","conteudo/tributario.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
+["🧾 Direito Financeiro","conteudo/financeiro.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
+["📘 Direito Civil","conteudo/civil.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
+["🏢 Direito Empresarial","conteudo/empresarial.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
+["👷 Direito do Trabalho","conteudo/trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
+["⚒️ Direito Processual do Trabalho","conteudo/processual-do-trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"]];
+h+='<h2>📚 Conteúdo direcionado (banca IGEDUC)</h2><div class="panel">'+CONTEUDO.map(function(c){
+return '<div class="item"><a class="lnk" style="margin:0;font-size:1rem" href="'+c[1]+'">'+c[0]+' →</a><div class="mut">'+c[2]+'</div></div>'}).join("");
+h+='<p class="mut" style="margin:12px 0 0">Material feito a partir do edital e do estilo da prova de estágio da PGE-PE 2025 (mesma banca). Nas questões de treino, tente responder antes de abrir o gabarito comentado.</p></div>';
 var SEM=[
 ["22 a 28/12/2026","Semana do Natal · leve, ~10h","Base das prioritárias: Constitucional (princípios e direitos fundamentais) e Administrativo (princípios e atos administrativos). Exercícios leves para aquecer. Descanso no dia 25."],
 ["29/12/2026 a 04/01/2027","Semana do Ano Novo · leve, ~10h","Processual Civil (princípios, jurisdição e competência) e Tributário (sistema tributário nacional e limitações ao poder de tributar). Pague o boleto até 29/12! Descanso no dia 01/01."],
