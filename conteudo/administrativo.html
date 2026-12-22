@@ -4,55 +4,69 @@
 <meta charset="utf-8">
 <title>Direito Administrativo — PGE-PE · Estagiário de Direito · Edital 001/2026 · Banca IGEDUC · Meu Estudo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3dcf0">
+<meta name="theme-color" content="#e9d5ff">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#fdf6fb;--surface:#fff;--ink:#3a2a4d;--muted:#7a6b8c;--line:#efe2f3;--track:#f1e8f6;--soft:#efe6fc;--pink:#f9d3e4;--lilac:#dccdf8;--ac:#7c5cd6;--onac:#fff;--sh:0 6px 24px rgba(124,92,214,.10);box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1324;--surface:#271b34;--ink:#f6ecfa;--muted:#bba8cc;--line:#3a2a4d;--track:#332443;--soft:#33274a;--pink:#5a2b47;--lilac:#3f3166;--sh:none}}
+:root{--bg:#fdf4fb;--surface:#fff;--ink:#35224d;--muted:#7a6b8c;--line:#f0e0f4;--track:#f3e9f8;--soft:#f1e8fd;--pink:#fbcfe8;--lilac:#ddd6fe;--ac:#7c5cd6;--ac2:#ec4899;--onac:#fff;--grad:linear-gradient(120deg,#8b5cf6,#ec4899);--sh:0 10px 30px rgba(139,92,246,.14);--sh-sm:0 4px 16px rgba(139,92,246,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1126;--surface:#271b38;--ink:#f7eefc;--muted:#bfa9d4;--line:#3c2a55;--track:#34244c;--soft:#372a52;--pink:#6d2c52;--lilac:#46356e;--sh:0 10px 30px rgba(0,0,0,.35);--sh-sm:0 4px 16px rgba(0,0,0,.3)}}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.68 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(560px 380px at -10% -5%,rgba(249,168,212,.32),transparent 60%),radial-gradient(620px 420px at 110% 0%,rgba(147,197,253,.26),transparent 60%),var(--bg);background-attachment:fixed}
+#progresso{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:20;border-radius:0 4px 4px 0;transition:width .12s linear}
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
 .bar-in{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 0}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--lilac));display:grid;place-items:center;font-size:1.3rem;flex:none}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.3rem;flex:none;box-shadow:var(--sh-sm)}
 .brand b{display:block;font-weight:800;line-height:1.1}.brand small{color:var(--muted);font-size:.75rem}
-.voltar{margin-left:auto;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;padding:9px 14px;border-radius:12px;font-size:.88rem;white-space:nowrap}
-main{max-width:820px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:1.65rem;line-height:1.2;font-weight:800;margin:10px 0 8px;letter-spacing:-.02em}
-h2{font-size:1.2rem;font-weight:800;margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--line);scroll-margin-top:76px}
-h3{font-size:1.02rem;font-weight:800;margin:24px 0 8px;scroll-margin-top:76px}
-h4{font-size:.95rem;font-weight:800;margin:18px 0 6px}
+.voltar{margin-left:auto;background:var(--grad);color:#fff;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:99px;font-size:.88rem;white-space:nowrap;box-shadow:0 6px 16px rgba(236,72,153,.32);transition:transform .13s}
+.voltar:active{transform:scale(.96)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 70px;animation:entra .38s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:1.7rem;line-height:1.2;font-weight:800;margin:12px 0 10px;letter-spacing:-.02em}
+h1::after{content:"";display:block;width:88px;height:6px;border-radius:6px;margin-top:12px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+h2{font-size:1.22rem;font-weight:800;margin:38px 0 10px;padding:4px 0 4px 14px;border-left:6px solid var(--ac);scroll-margin-top:80px}
+h3{font-size:1.04rem;font-weight:800;margin:26px 0 8px;scroll-margin-top:80px;color:color-mix(in srgb,var(--ac) 72%,var(--ink))}
+h4{font-size:.96rem;font-weight:800;margin:18px 0 6px}
 p{margin:10px 0}
 ul,ol{margin:8px 0;padding-left:22px}li{margin:5px 0}
-blockquote{background:var(--soft);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:.94rem}
+li::marker{color:var(--ac2);font-weight:800}
+blockquote{background:linear-gradient(120deg,color-mix(in srgb,var(--pink) 45%,var(--surface)),color-mix(in srgb,var(--lilac) 55%,var(--surface)));border:1px solid var(--line);border-left:6px solid var(--ac2);border-radius:18px;padding:14px 18px;margin:16px 0;font-size:.95rem;box-shadow:var(--sh-sm)}
 blockquote p{margin:4px 0}
-hr{border:0;border-top:1px solid var(--line);margin:26px 0}
-a{color:var(--ac);font-weight:600;overflow-wrap:anywhere}
+hr{border:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--pink),var(--lilac),transparent);margin:30px 0}
+a{color:var(--ac);font-weight:700;overflow-wrap:anywhere}
 code{background:var(--track);padding:1px 6px;border-radius:6px;font-size:.9em}
-.tabela{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.tabela{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--sh-sm)}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--soft);font-weight:800}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,var(--surface)),color-mix(in srgb,var(--ac2) 14%,var(--surface)));font-weight:800}
 tr:last-child td{border-bottom:0}
-.alt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:7px 0}
-details.gab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin:14px 0;box-shadow:var(--sh)}
-details.gab summary{cursor:pointer;font-weight:800;color:var(--ac);padding:10px 0;list-style:none}
+.alt{background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:11px 15px;margin:8px 0;transition:border-color .15s,transform .15s}
+.alt:hover{border-color:var(--ac);transform:translateX(3px)}
+details.gab{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:4px 18px;margin:16px 0;box-shadow:var(--sh-sm);transition:border-color .2s}
+details.gab summary{cursor:pointer;font-weight:800;color:var(--ac);padding:12px 0;list-style:none}
 details.gab summary::-webkit-details-marker{display:none}
-details.gab[open]{padding-bottom:12px}
-.sumario{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--sh);margin:16px 0}
+details.gab[open]{padding-bottom:14px;border-color:var(--ac)}
+.sumario{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--ac);border-radius:22px;padding:18px 20px;box-shadow:var(--sh-sm);margin:18px 0}
 .sumario b.t{display:block;margin-bottom:8px}
-.sumario a{display:block;padding:5px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem}
+.sumario a{display:block;padding:6px 0;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;border-radius:8px}
+.sumario a:hover{color:var(--ac)}
 .sumario a.n3{padding-left:16px;color:var(--muted);font-weight:400;font-size:.88rem}
-.outras{margin-top:40px}
+.outras{margin-top:44px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:99px;font-weight:600;font-size:.88rem;text-decoration:none}
-.chips a[aria-current]{background:var(--ac);color:var(--onac);border-color:var(--ac)}
-.rodape{color:var(--muted);font-size:.85rem;margin-top:28px;text-align:center}
+.chips a{background:var(--surface);border:1.5px solid var(--line);color:var(--ink);padding:9px 15px;border-radius:99px;font-weight:700;font-size:.88rem;text-decoration:none;transition:transform .13s,border-color .13s}
+.chips a:active{transform:scale(.95)}
+.chips a:hover{border-color:var(--ac)}
+.chips a[aria-current]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(236,72,153,.32)}
+.rodape{color:var(--muted);font-size:.85rem;margin-top:30px;text-align:center}
+#topo{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.25rem;font-weight:800;box-shadow:var(--sh);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .13s;z-index:15}
+#topo.mostra{opacity:1;pointer-events:auto}
+#topo:active{transform:scale(.92)}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body style="--ac:#ec4899;--ac2:#f59e0b">
 <header class="top"><div class="bar-in"><div class="logo">📚</div><div class="brand"><b>Meu Estudo</b><small>PGE-PE · banca IGEDUC</small></div><a class="voltar" href="../">← Voltar ao app</a></div></header>
 <main>
 <h1 id="direito-administrativo-pge-pe-estagiario-de-direito-edital-001-2026-banca-igeduc">Direito Administrativo — PGE-PE · Estagiário de Direito · Edital 001/2026 · Banca IGEDUC</h1><nav class="sumario" aria-label="Sumário"><b class="t">📌 Neste material</b><a class="" href="#1-mapa-de-prioridades">1. Mapa de prioridades</a><a class="" href="#2-resumo-direcionado-por-tema-prioritario">2. Resumo direcionado por tema prioritário</a><a class="n3" href="#2-1-responsabilidade-civil-do-estado">2.1 Responsabilidade civil do Estado ⭐</a><a class="n3" href="#2-2-licitacoes-lei-14-133-2021">2.2 Licitações — Lei 14.133/2021 ⭐</a><a class="n3" href="#2-3-atos-administrativos">2.3 Atos administrativos ⭐</a><a class="n3" href="#2-4-improbidade-administrativa-lei-8-429-1992-c-lei-14-230-2021">2.4 Improbidade administrativa — Lei 8.429/1992 c/ Lei 14.230/2021 ⭐</a><a class="n3" href="#2-5-principios-expressos-e-implicitos">2.5 Princípios expressos e implícitos ⭐</a><a class="n3" href="#2-6-servicos-publicos-concessao-e-permissao">2.6 Serviços públicos — concessão e permissão</a><a class="n3" href="#2-7-contratos-administrativos-lei-14-133-2021">2.7 Contratos administrativos — Lei 14.133/2021</a><a class="n3" href="#2-8-controle-da-administracao">2.8 Controle da Administração</a><a class="n3" href="#2-9-agentes-publicos-cargos-empregos-e-funcoes">2.9 Agentes públicos; cargos, empregos e funções</a><a class="n3" href="#2-10-organizacao-administrativa">2.10 Organização administrativa</a><a class="n3" href="#2-11-poderes-administrativos-discricionariedade-vinculacao">2.11 Poderes administrativos; discricionariedade × vinculação</a><a class="n3" href="#2-12-processo-administrativo-lei-9-784-1999">2.12 Processo administrativo — Lei 9.784/1999</a><a class="n3" href="#2-13-bens-publicos-e-desapropriacao">2.13 Bens públicos e desapropriação</a><a class="n3" href="#2-14-conceito-fontes-e-regime-juridico-administrativo-base">2.14 Conceito, fontes e regime jurídico-administrativo (base)</a><a class="" href="#3-questoes-de-treino-no-estilo-igeduc">3. Questões de treino no estilo IGEDUC</a><a class="n3" href="#gabarito-rapido">Gabarito rápido</a></nav>
@@ -251,5 +265,15 @@ details.gab[open]{padding-bottom:12px}
 <div class="outras"><h2>📚 Todo o material direcionado</h2><div class="chips"><a href="banca-igeduc.html">🔍 Análise da banca IGEDUC</a><a href="constitucional.html">⚖️ Direito Constitucional</a><a href="administrativo.html" aria-current="page">🏛️ Direito Administrativo</a><a href="processual-civil.html">📄 Direito Processual Civil</a><a href="tributario.html">💰 Direito Tributário</a><a href="financeiro.html">🧾 Direito Financeiro</a><a href="civil.html">📘 Direito Civil</a><a href="empresarial.html">🏢 Direito Empresarial</a><a href="trabalho.html">👷 Direito do Trabalho</a><a href="processual-do-trabalho.html">⚒️ Direito Processual do Trabalho</a></div></div>
 <p class="rodape">Material de estudo para a seleção de Estagiário de Direito da PGE-PE (Edital 001/2026, IGEDUC). Confira sempre a letra da lei e o edital oficial.</p>
 </main>
+<div id="progresso" aria-hidden="true"></div>
+<button id="topo" aria-label="Voltar ao topo">↑</button>
+<script>
+(function(){var bar=document.getElementById("progresso"),topo=document.getElementById("topo");
+function upd(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+bar.style.width=(max>0?Math.min(100,h.scrollTop/max*100):0)+"%";
+topo.classList.toggle("mostra",h.scrollTop>600)}
+addEventListener("scroll",upd,{passive:true});upd();
+topo.addEventListener("click",function(){scrollTo({top:0,behavior:"smooth"})})})();
+</script>
 </body>
 </html>

@@ -4,86 +4,126 @@
 <meta charset="utf-8">
 <title>Meu Estudo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3dcf0">
+<meta name="theme-color" content="#e9d5ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meu Estudo">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#fdf6fb;--surface:#fff;--ink:#3a2a4d;--muted:#7a6b8c;--line:#efe2f3;--track:#f1e8f6;--soft:#efe6fc;--pink:#f9d3e4;--lilac:#dccdf8;--danger:#b3261e;--ac:#7c5cd6;--onac:#fff;--sh:0 6px 24px rgba(124,92,214,.10);box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root{--bg:#1b1324;--surface:#271b34;--ink:#f6ecfa;--muted:#bba8cc;--line:#3a2a4d;--track:#332443;--soft:#33274a;--pink:#5a2b47;--lilac:#3f3166;--danger:#ff8a80;--sh:none}}
+:root{--bg:#fdf4fb;--surface:#fff;--ink:#35224d;--muted:#7a6b8c;--line:#f0e0f4;--track:#f3e9f8;--soft:#f1e8fd;--pink:#fbcfe8;--lilac:#ddd6fe;--danger:#b3261e;--ac:#7c5cd6;--ac2:#ec4899;--onac:#fff;--grad:linear-gradient(120deg,#8b5cf6,#ec4899);--grad-hero:linear-gradient(130deg,#f9a8d4 0%,#c4b5fd 55%,#93c5fd 110%);--sh:0 10px 30px rgba(139,92,246,.14);--sh-sm:0 4px 16px rgba(139,92,246,.10);box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1126;--surface:#271b38;--ink:#f7eefc;--muted:#bfa9d4;--line:#3c2a55;--track:#34244c;--soft:#372a52;--pink:#6d2c52;--lilac:#46356e;--danger:#ff8a80;--grad-hero:linear-gradient(130deg,#7e2a5c 0%,#4c3485 55%,#274b7a 110%);--sh:0 10px 30px rgba(0,0,0,.35);--sh-sm:0 4px 16px rgba(0,0,0,.3)}}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;background:radial-gradient(560px 380px at -10% -5%,rgba(249,168,212,.35),transparent 60%),radial-gradient(620px 420px at 110% 0%,rgba(147,197,253,.30),transparent 60%),radial-gradient(520px 420px at 50% 115%,rgba(196,181,253,.28),transparent 60%),var(--bg);background-attachment:fixed}
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:env(safe-area-inset-top,0px) 16px 0}
 .bar-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pink),var(--lilac));display:grid;place-items:center;font-size:1.3rem}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-size:1.3rem;box-shadow:var(--sh-sm)}
 .brand b{display:block;font-weight:800;line-height:1.1}.brand small{color:var(--muted);font-size:.75rem}
-main{max-width:960px;margin:0 auto;padding:18px 16px 110px}
-h1{font-size:1.9rem;line-height:1.15;font-weight:800;margin:10px 0 4px;letter-spacing:-.02em}
-h2{font-size:1.05rem;font-weight:800;margin:28px 0 10px}
+main{max-width:960px;margin:0 auto;padding:18px 16px 116px}
+main.fade{animation:entra .38s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:1.95rem;line-height:1.15;font-weight:800;margin:10px 0 4px;letter-spacing:-.02em}
+h2{font-size:1.08rem;font-weight:800;margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--pink),transparent)}
 .sub{color:var(--muted);margin:0 0 16px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
-.chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:8px 14px;border-radius:99px;font-weight:600;white-space:nowrap;font-size:.88rem}
-.chip[aria-pressed=true]{background:var(--ac);color:var(--onac);border-color:var(--ac)}
-.hero{background:linear-gradient(135deg,var(--pink),var(--lilac));border-radius:24px;padding:24px;box-shadow:var(--sh)}
-.hero .big{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.03em}
-.hero .big small{font-size:1rem;font-weight:600;opacity:.7;margin-left:6px}
-.hero p{margin:8px 0 14px}
-.pill{display:inline-block;margin-top:14px;background:rgba(255,255,255,.6);color:#3a2a4d;padding:5px 12px;border-radius:99px;font-size:.88rem;font-weight:600}
-.bar{height:10px;background:rgba(255,255,255,.55);border-radius:6px;overflow:hidden}
-.panel .bar{background:var(--track)}
-.bar i{display:block;height:100%;background:var(--c,var(--ac));border-radius:6px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:8px 15px;border-radius:99px;font-weight:700;white-space:nowrap;font-size:.88rem;transition:transform .15s,box-shadow .15s}
+.chip:active{transform:scale(.95)}
+.chip[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--sh-sm)}
+.hero{position:relative;overflow:hidden;background:var(--grad-hero);border-radius:28px;padding:24px;box-shadow:var(--sh)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.28)}
+.hero::before{width:190px;height:190px;right:-60px;top:-80px}
+.hero::after{width:110px;height:110px;right:70px;bottom:-70px}
+.hero>*{position:relative;z-index:1}
+.hero .big{font-size:3.1rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.hero .big small{font-size:1rem;font-weight:700;opacity:.75;margin-left:6px}
+.hero p{margin:8px 0 14px;font-weight:600}
+.hero-flex{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.hero-art{flex:none;width:132px;height:auto;filter:drop-shadow(0 8px 16px rgba(76,29,149,.25))}
+@media(max-width:520px){.hero-art{width:104px}}
+.pill{display:inline-block;margin-top:14px;background:rgba(255,255,255,.72);color:#3a2a4d;padding:6px 14px;border-radius:99px;font-size:.9rem;font-weight:800;box-shadow:var(--sh-sm)}
+.flame{display:inline-block;animation:chama 1.1s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes chama{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.18) rotate(3deg)}}
+.bar{height:11px;background:rgba(255,255,255,.55);border-radius:7px;overflow:hidden}
+.panel .bar,.card .bar{background:var(--track)}
+.bar i{display:block;height:100%;background:var(--c,var(--grad));border-radius:7px;animation:cresce .9s cubic-bezier(.2,.8,.3,1) both;transform-origin:left}
+@keyframes cresce{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh-sm)}
 .grid{display:grid;gap:14px}
 @media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}}
 .week{display:flex;align-items:flex-end;gap:8px;height:150px}
 .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--muted)}
-.col .b{width:100%;max-width:44px;background:linear-gradient(var(--pink),var(--ac));border-radius:8px 8px 3px 3px;min-height:3px}
-.col.hoje .b{outline:2px solid var(--ink);outline-offset:1px}
-.col.zero .b{background:var(--track)}
-.col span{margin-top:6px}.col em{font-style:normal;font-size:.7rem;margin-bottom:3px;color:var(--ink)}
+.col .b{width:100%;max-width:44px;background:linear-gradient(180deg,#f472b6,#8b5cf6);border-radius:9px 9px 3px 3px;min-height:3px;animation:sobe .8s cubic-bezier(.2,.8,.3,1) both;transform-origin:bottom}
+@keyframes sobe{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.col.hoje .b{outline:2.5px solid var(--ink);outline-offset:1px}
+.col.zero .b{background:var(--track);animation:none}
+.col span{margin-top:6px;font-weight:700}.col em{font-style:normal;font-size:.7rem;margin-bottom:3px;color:var(--ink);font-weight:700}
 .row{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.subj{margin-bottom:14px}.subj:last-child{margin-bottom:0}.subj .row{margin-bottom:5px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
-.name{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.subj{margin-bottom:15px}.subj:last-child{margin-bottom:0}.subj .row{margin-bottom:6px}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.disc-ico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:color-mix(in srgb,var(--c) 16%,var(--surface));font-size:1.05rem;flex:none}
+.name{display:flex;align-items:center;gap:9px;font-weight:700;min-width:0}
 .name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mut{color:var(--muted);font-size:.88rem}
-label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+label{display:block;font-size:.88rem;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent);outline:none}
 input[type=color]{padding:2px;height:44px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px}
-.primary{background:var(--ac);color:var(--onac);font-weight:600;padding:12px 18px;margin-top:16px;width:100%}
-.alt{background:var(--soft);color:var(--ink);font-weight:600;padding:12px 18px;margin-top:10px;width:100%}
-.ghost{background:none;color:var(--muted);padding:6px 10px;border:1px solid var(--line)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;transition:transform .13s,box-shadow .13s,filter .13s}
+button:active{transform:scale(.97)}
+.primary{background:var(--grad);color:#fff;font-weight:800;padding:13px 18px;margin-top:16px;width:100%;box-shadow:0 8px 20px rgba(236,72,153,.30)}
+.primary:hover{filter:brightness(1.06)}
+.alt{background:var(--soft);color:var(--ink);font-weight:700;padding:12px 18px;margin-top:10px;width:100%}
+.alt:hover{filter:brightness(1.03)}
+.ghost{background:none;color:var(--muted);padding:7px 11px;border:1.5px solid var(--line);font-weight:600}
 .ghost:hover{color:var(--danger);border-color:var(--danger)}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.empty{color:var(--muted);text-align:center;padding:18px 8px}
-.tmd{font-size:2.3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.empty{color:var(--muted);text-align:center;padding:20px 8px}
+.tmd{font-size:2.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tb{display:flex;gap:8px}
 .grp{font-weight:800;margin:16px 0 6px}.grp:first-child{margin-top:0}
-.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--lilac);background:none;flex:none;color:var(--onac);font-weight:800}
-.ck[aria-pressed=true]{background:var(--ac);border-color:var(--ac)}
+.ck{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--lilac);background:none;flex:none;color:#fff;font-weight:800}
+.ck[aria-pressed=true]{background:linear-gradient(135deg,#34d399,#10b981);border-color:transparent;box-shadow:0 4px 12px rgba(16,185,129,.4)}
 .done b{text-decoration:line-through;opacity:.55}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
-.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
-.badge.a{background:#d6f3e4;color:#17603a}.badge.p{background:var(--pink);color:#7a2a50}
-@media (prefers-color-scheme:dark){.badge.a{background:#1d4a34;color:#bff0d6}.badge.p{color:#ffd6e8}}
-.card h3{margin:8px 0 2px;font-size:1.02rem;line-height:1.3}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s}
+.card:active{transform:scale(.99)}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.badge.a{background:linear-gradient(120deg,#a7f3d0,#6ee7b7);color:#065f46}.badge.p{background:linear-gradient(120deg,#fbcfe8,#f9a8d4);color:#831843}
+@media (prefers-color-scheme:dark){.badge.a{background:linear-gradient(120deg,#14532d,#166534);color:#bbf7d0}.badge.p{background:linear-gradient(120deg,#6d2c52,#831843);color:#fbcfe8}}
+.card h3{margin:9px 0 2px;font-size:1.04rem;line-height:1.3}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:.88rem;color:var(--muted)}
 .meta b{color:var(--ink)}
-.lnk{display:inline-block;margin-top:6px;color:var(--ac);font-weight:600;text-decoration:none}
-.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:.88rem;color:var(--ink)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:7}
-nav button{flex:1;background:none;color:var(--muted);padding:7px 2px;font-size:.72rem;font-weight:600;border-radius:12px;line-height:1.3}
-nav button b{display:block;font-size:1.2rem}
-nav button[aria-selected=true]{background:var(--soft);color:var(--ink)}
-@media(min-width:760px){nav{position:static;background:none;border:0;padding:0;gap:4px}nav button{flex:none;padding:8px 14px;font-size:.88rem;display:flex;gap:6px;align-items:center}nav button b{font-size:1rem;display:inline}}
+.lnk{display:inline-block;margin-top:6px;color:var(--ac);font-weight:800;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.note{background:linear-gradient(120deg,color-mix(in srgb,var(--pink) 45%,var(--surface)),color-mix(in srgb,var(--lilac) 55%,var(--surface)));border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:.9rem;color:var(--ink)}
+.dica{margin-top:14px;background:var(--surface);border:2px solid transparent;border-radius:22px;padding:16px 18px;box-shadow:var(--sh-sm);background-image:linear-gradient(var(--surface),var(--surface)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
+.dica .rot{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dica p{margin:6px 0 0;font-weight:600}
+.conteudo-card{border-top:5px solid var(--c,var(--ac))}
+.conteudo-card .lnk{font-size:1.02rem}
+.dia{border-left:5px solid var(--c,var(--lilac));padding-left:14px;border-radius:4px}
+.anel{flex:none;display:grid;place-items:center}
+.anel svg{transform:rotate(-90deg)}
+.anel .tr{stroke:rgba(255,255,255,.45)}
+.anel .pr{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.3,1)}
+.anel-txt{text-align:center;margin-top:-64px;font-weight:800;line-height:1.15}
+.anel-txt small{display:block;font-size:.68rem;font-weight:700;opacity:.8}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);display:flex;padding:7px;z-index:7}
+nav button{flex:1;background:none;color:var(--muted);padding:7px 2px;font-size:.7rem;font-weight:700;border-radius:17px;line-height:1.3}
+nav button b{display:block;font-size:1.25rem}
+nav button[aria-selected=true]{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(236,72,153,.35)}
+nav button[aria-selected=true] b{animation:pula .45s ease}
+@keyframes pula{0%{transform:translateY(0)}40%{transform:translateY(-5px) scale(1.15)}100%{transform:none}}
+@media(min-width:760px){nav{position:static;background:none;border:0;box-shadow:none;padding:0;gap:4px;backdrop-filter:none}nav button{flex:none;padding:9px 15px;font-size:.88rem;display:flex;gap:6px;align-items:center}nav button b{font-size:1rem;display:inline}}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.card.semana-atual{outline:2px solid var(--ac);outline-offset:-2px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;z-index:9;max-width:90%;text-align:center}
+.card.semana-atual{outline:2.5px solid var(--ac2);outline-offset:-2px;box-shadow:var(--sh)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--grad);color:#fff;font-weight:700;padding:11px 18px;border-radius:99px;font-size:.9rem;z-index:9;max-width:90%;text-align:center;box-shadow:var(--sh);animation:toastIn .3s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.confete{position:fixed;top:-16px;z-index:20;pointer-events:none;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -133,9 +173,55 @@ function ok(l){if(fil==="todas")return true;var s=subj(l.subject);return !!s&&s.
 function sum(from,to,sid){var a=ymd(from),b=ymd(to);return state.logs.reduce(function(t,l){return l.date>=a&&l.date<=b&&ok(l)&&(!sid||l.subject===sid)?t+l.min:t},0)}
 function sumA(from,to,ar){var a=ymd(from),b=ymd(to);return state.logs.reduce(function(t,l){var s=subj(l.subject);return l.date>=a&&l.date<=b&&s&&s.area===ar?t+l.min:t},0)}
 function fs(){return state.subjects.filter(function(s){return fil==="todas"||s.area===fil})}
-function ico(s){return AREAS[s.area].i}
+function ico(s){var d=discInfo(s.name);return d?d.i:AREAS[s.area].i}
 function toast(t){var e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2400)}
 function streak(){var d=new Date(),set={},n=0;state.logs.forEach(function(l){set[l.date]=1});if(!set[ymd(d)])d=addDays(d,-1);while(set[ymd(d)]){n++;d=addDays(d,-1)}return n}
+var DISC_INFO=[["constitucional","⚖️","#8b5cf6"],["administrativo","🏛️","#ec4899"],["processual civil","📄","#0891b2"],["tributário","💰","#d97706"],["financeiro","🧾","#059669"],["civil","📘","#2563eb"],["empresarial","🏢","#ea580c"],["processual do trabalho","⚒️","#0d9488"],["trabalho","👷","#e11d48"],["revisão","🔁","#a855f7"],["simulado","📝","#7c3aed"]];
+function discInfo(nome){var n=String(nome||"").toLowerCase();for(var i=0;i<DISC_INFO.length;i++)if(n.indexOf(DISC_INFO[i][0])>=0)return{i:DISC_INFO[i][1],c:DISC_INFO[i][2]};return null}
+var DICAS=[
+"🎯 Na banca IGEDUC, metade da prova é caso prático com personagem: leia o enunciado procurando quem fez o quê — o detalhe que decide costuma estar ali.",
+"⚠️ Desconfie de alternativas com 'sempre', 'nunca', 'somente' e 'independentemente de qualquer': a banca adora afirmação absoluta errada.",
+"🔁 Revisão espaçada vence maratona: reler o tema de ontem por 10 minutos fixa mais que reler tudo na véspera.",
+"🏛️ Administrativo no IGEDUC cobra jurisprudência do STF/STJ, principalmente responsabilidade civil do Estado. Teses em uma frase, sempre à mão.",
+"⏱️ Treine com relógio: na prova são 60 questões em 3h, ou seja, 3 minutos por questão. Ritmo também se estuda.",
+"📄 Fazenda Pública em juízo é tema com cara de procuradoria: prazo em dobro, remessa necessária e precatório × RPV caem fácil.",
+"🧠 Errou uma questão? Anote o motivo (prazo trocado? conceito vizinho? regra × exceção?). O padrão do erro é o mapa do que revisar.",
+"💰 Tributário: as três listas — suspensão, extinção e exclusão do crédito — são o prato preferido da banca. Parcelamento é suspensão!",
+"🌱 Constância ganha de intensidade: 2h hoje, 2h amanhã. Um dia falhado não se compensa dobrando; só siga o cronograma.",
+"⚖️ Em Constitucional, o IGEDUC gosta de doutrina clássica: Kelsen, Lassalle, mutação constitucional e métodos de interpretação.",
+"✍️ Antes de abrir o gabarito comentado, comprometa-se com uma alternativa. Chutar e conferir ensina metade.",
+"🏢 Temas com cara de PGE têm prioridade: execução fiscal, improbidade, precatórios e prerrogativas da Advocacia Pública.",
+"📚 Lei seca aplicada: a banca cita o artigo e pede a consequência prática. Estude o 'e daí?' de cada dispositivo.",
+"🎧 Ambiente importa: mesmo horário, mesmo lugar, celular longe. Seu cérebro aprende que 16h é hora de estudar.",
+"🔍 Comando pedindo a alternativa 'incorreta' no meio de várias corretas é pegadinha clássica. Circule o comando antes de ler as opções.",
+"💤 Sono consolida memória: a véspera é para descansar, não para virar a noite. Dormir bem também é estratégia de prova.",
+"🧾 Financeiro é curto e objetivo: princípios orçamentários, PPA/LDO/LOA e os números da LRF resolvem a maioria das questões.",
+"🏆 Você não precisa gabaritar: o corte é 50 de 100 pontos. As 4 disciplinas prioritárias valem 80 — é nelas que a vaga se decide.",
+"📅 Domingo de revisão não é dia perdido: é o que transforma conteúdo lido em ponto na prova.",
+"🍀 Confiança vem de treino feito, não de pensamento positivo. Cada dia de 2h registrado é um tijolo.",
+"🎯 Na dúvida entre duas alternativas, procure a troca sutil: prazo, sujeito, conceito vizinho ou exceção virando regra."];
+function dicaDoDia(){var d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return DICAS[n%DICAS.length]}
+function dicaCard(){return '<div class="dica"><span class="rot">💡 Dica do dia</span><p>'+dicaDoDia()+'</p></div>'}
+function pgeProg(){var t=ymd(new Date()),ini="2027-01-04",fim="2027-02-13",total=PGE.length,feitos=0;
+PGE.forEach(function(d){if(d[0]<t)feitos++});
+var regs={};state.logs.forEach(function(l){if(l.date>=ini&&l.date<=t&&l.date<=fim)regs[l.date]=1});
+return{feitos:feitos,total:total,restam:total-feitos,pct:Math.round(feitos/total*100),registrados:Object.keys(regs).length,comecou:t>=ini,acabou:t>fim}}
+function pgeBarra(){var p=pgeProg();
+if(!p.comecou)return '<div style="margin-top:12px"><div class="bar"><i style="--c:var(--grad);width:0%"></i></div><div class="mut" style="margin-top:6px">🌱 O caminho começa em 04/01: serão '+p.total+' dias de estudo até a véspera da prova.</div></div>';
+if(p.acabou)return '<div style="margin-top:12px"><div class="bar"><i style="--c:linear-gradient(90deg,#34d399,#10b981);width:100%"></i></div><div class="mut" style="margin-top:6px">🏁 Ciclo concluído: '+p.total+' dias de cronograma, '+p.registrados+' com estudo registrado. Orgulho define!</div></div>';
+return '<div style="margin-top:12px"><div class="bar"><i style="--c:var(--grad);width:'+p.pct+'%"></i></div><div class="mut" style="margin-top:6px">🚀 <b>'+p.pct+'% do caminho</b> · '+p.feitos+' de '+p.total+' dias do cronograma · faltam '+p.restam+(p.registrados?' · '+p.registrados+' dia(s) com estudo registrado':'')+'</div></div>'}
+function anel(pct,rotulo){var c=2*Math.PI*34,off=c*(1-Math.max(0,Math.min(100,pct))/100);
+return '<div class="anel"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle class="tr" cx="44" cy="44" r="34" fill="none" stroke-width="9"/><circle class="pr" cx="44" cy="44" r="34" fill="none" stroke-width="9" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg><div class="anel-txt">'+pct+'%<small>'+rotulo+'</small></div></div>'}
+function festejar(){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var cores=["#8b5cf6","#ec4899","#f59e0b","#10b981","#06b6d4","#f472b6"];
+for(var i=0;i<42;i++){var e=document.createElement("div");e.className="confete";
+var tam=6+Math.random()*7;e.style.width=tam+"px";e.style.height=(tam*0.55)+"px";
+e.style.left=(Math.random()*100)+"vw";e.style.background=cores[i%cores.length];
+if(i%3===0)e.style.borderRadius="50%";document.body.appendChild(e);
+(function(el){var dx=(Math.random()-0.5)*220,rot=360+Math.random()*540;
+var an=el.animate([{transform:"translate(0,0) rotate(0deg)",opacity:1},{transform:"translate("+dx+"px,"+(innerHeight*0.85)+"px) rotate("+rot+"deg)",opacity:0.15}],{duration:1500+Math.random()*900,easing:"cubic-bezier(.2,.7,.4,1)"});
+an.onfinish=function(){el.remove()}})(e)}}catch(err){}}
+var ARTE_HERO='<svg class="hero-art" viewBox="0 0 160 130" aria-hidden="true"><circle cx="128" cy="24" r="13" fill="#fde68a"/><path d="M128 4v6M128 38v6M108 24h6M142 24h6M114 10l4 4M138 34l4 4M142 10l-4 4M118 34l-4 4" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M80 18v62" stroke="#4c1d95" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="14" r="7" fill="#f59e0b"/><path d="M34 30h92" stroke="#4c1d95" stroke-width="6" stroke-linecap="round"/><path d="M34 30l-14 30h28z" fill="#f472b6" opacity=".9"/><path d="M126 30l-14 30h28z" fill="#38bdf8" opacity=".9"/><path d="M20 60a14 8 0 0 0 28 0z" fill="#ec4899"/><path d="M112 60a14 8 0 0 0 28 0z" fill="#0284c7"/><rect x="58" y="80" width="44" height="9" rx="4.5" fill="#4c1d95"/><path d="M22 108c14-7 28-7 42 0v16c-14-7-28-7-42 0z" fill="#fff"/><path d="M138 108c-14-7-28-7-42 0v16c14-7 28-7 42 0z" fill="#ede9fe"/><path d="M64 108v16" stroke="#c4b5fd" stroke-width="3"/><path d="M30 112c8-3 16-3 24 0M106 112c8-3 16-3 24 0" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M48 44l2.2 5.4L56 51l-5.8 1.6L48 58l-2.2-5.4L40 51l5.8-1.6z" fill="#fde68a"/><path d="M104 74l1.7 4.2 4.3 1.3-4.3 1.3-1.7 4.2-1.7-4.2-4.3-1.3 4.3-1.3z" fill="#fff"/></svg>';
 function tms(){return Math.floor((tm.acc+(tm.run?Date.now()-tm.t0:0))/1000)}
 function tfmt(s){function p(n){return String(n).padStart(2,"0")}return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
 setInterval(function(){var e=$("#tmd");if(e)e.textContent=tfmt(tms())},400);
@@ -147,7 +233,7 @@ function bars(vals,labels,ti){var mx=Math.max.apply(null,vals.concat([1]));
 return '<div class="week">'+vals.map(function(v,i){var h=v?Math.max(4,v/mx*100):0;
 return '<div class="col'+(v?'':' zero')+(i===ti?' hoje':'')+'"><em>'+(v?fmt(v):'')+'</em><div class="b" style="height:'+(v?h*0.78:2)+'%"></div><span>'+labels[i]+'</span></div>'}).join("")+'</div>'}
 function blocoRow(b,ctl){var s=subj(b.subject)||{name:"Matéria removida",color:"#999",area:"faculdade"};
-return '<div class="item row'+(isDone(b)?' done':'')+'"><span class="name">'+(ctl?'<button class="ck" data-ck="'+b.id+'" aria-pressed="'+isDone(b)+'" aria-label="Marcar como feito">'+(isDone(b)?'✓':'')+'</button>':'')+'<i class="dot" style="--c:'+s.color+'"></i><b>'+ico(s)+' '+esc(s.name)+'</b></span><span class="row"><span class="mut">'+b.time+' · '+fmt(b.dur)+'</span>'+(ctl?'<button class="ghost" data-db="'+b.id+'" aria-label="Remover bloco">✕</button>':'')+'</span></div>'}
+var di=discInfo(s.name);return '<div class="item row'+(isDone(b)?' done':'')+'"><span class="name">'+(ctl?'<button class="ck" data-ck="'+b.id+'" aria-pressed="'+isDone(b)+'" aria-label="Marcar como feito">'+(isDone(b)?'✓':'')+'</button>':'')+'<span class="disc-ico" style="--c:'+(di?di.c:s.color)+'">'+ico(s)+'</span><b>'+esc(s.name)+'</b></span><span class="row"><span class="mut">'+b.time+' · '+fmt(b.dur)+'</span>'+(ctl?'<button class="ghost" data-db="'+b.id+'" aria-label="Remover bloco">✕</button>':'')+'</span></div>'}
 function provas(){var t=ymd(new Date()),L=state.exams.filter(function(x){return x.date>=t&&(fil==="todas"||x.area===fil)}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,3);
 if(!L.length)return"";
 return '<h2>Próximas provas</h2><div class="panel">'+L.map(function(x){var n=Math.round((parse(x.date)-parse(t))/864e5);
@@ -158,10 +244,10 @@ var PGESEM=[[0,7,"Semana 1 · 04 a 10/01","Fase 1 — Cobertura dos temas priori
 function pgeDia(t){return PGE.filter(function(x){return x[0]===t})[0]}
 function pgeCard(){var t=ymd(new Date()),d=pgeDia(t);
 if(t<"2027-01-04"){var n=Math.round((parse("2027-01-04")-parse(t))/864e5),p=PGE[0];
-return '<div class="panel"><div class="item"><span class="badge a">🎯 CRONOGRAMA PGE-PE</span><div style="margin-top:8px"><b>Começa segunda, 04/01/2027</b> — '+(n===1?'falta 1 dia':'faltam '+n+' dias')+'. São 2h de estudo todos os dias, das 16h às 18h, até a prova (14/02).</div><div class="mut" style="margin-top:6px">Primeiro dia: <b>'+p[1]+'</b> — '+p[2]+'.</div><div style="margin-top:10px"><button class="primary" data-go="atual" style="margin:0">Ver cronograma completo</button></div></div></div>'}
-if(d)return '<div class="panel"><div class="item"><span class="badge a">🎯 HOJE · PGE-PE · 16H ÀS 18H</span><div style="margin-top:8px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:6px">'+d[3]+'</div><div style="margin-top:10px"><a class="lnk" style="margin:0;font-size:1rem" href="'+d[4]+'">Abrir o material de hoje →</a></div><div style="margin-top:10px"><button class="alt" data-go="atual">Ver cronograma</button> <button class="alt" data-go="registrar">Registrar estudo</button></div></div></div>';
+return '<div class="panel"><div class="item"><span class="badge a">🎯 CRONOGRAMA PGE-PE</span><div style="margin-top:8px"><b>Começa segunda, 04/01/2027</b> — '+(n===1?'falta 1 dia':'faltam '+n+' dias')+'. São 2h de estudo todos os dias, das 16h às 18h, até a prova (14/02).</div><div class="mut" style="margin-top:6px">Primeiro dia: <b>'+p[1]+'</b> — '+p[2]+'.</div>'+pgeBarra()+'<div style="margin-top:10px"><button class="primary" data-go="atual" style="margin:0">Ver cronograma completo</button></div></div></div>'}
+if(d)return '<div class="panel"><div class="item"><span class="badge a">🎯 HOJE · PGE-PE · 16H ÀS 18H</span><div style="margin-top:8px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:6px">'+d[3]+'</div>'+pgeBarra()+'<div style="margin-top:10px"><a class="lnk" style="margin:0;font-size:1rem" href="'+d[4]+'">Abrir o material de hoje →</a></div><div style="margin-top:10px"><button class="alt" data-go="atual">Ver cronograma</button> <button class="alt" data-go="registrar">Registrar estudo</button></div></div></div>';
 if(t==="2027-02-14")return '<div class="panel"><div class="item"><span class="badge a">🎯 É HOJE!</span><div style="margin-top:8px"><b>Prova da PGE-PE hoje, das 14h às 17h.</b> Leve documento com foto, chegue com antecedência e confie no que você estudou. Boa prova! 🍀</div></div></div>';
-return '<div class="panel"><div class="item"><span class="badge a">🎯 PGE-PE</span><div style="margin-top:8px"><b>Prova realizada em 14/02/2027.</b> Parabéns pelo ciclo de estudos! Quando quiser, monte um novo cronograma.</div><div style="margin-top:10px"><button class="primary" data-go="cron" style="margin:0">Montar novo cronograma</button></div></div></div>'}
+return '<div class="panel"><div class="item"><span class="badge a">🎯 PGE-PE</span><div style="margin-top:8px"><b>Prova realizada em 14/02/2027.</b> Parabéns pelo ciclo de estudos! Quando quiser, monte um novo cronograma.</div>'+pgeBarra()+'<div style="margin-top:10px"><button class="primary" data-go="cron" style="margin:0">Montar novo cronograma</button></div></div></div>'}
 function seedPGE(){try{if(state.pgeSeed)return;state.pgeSeed=1;
 var defs=[["Direito Constitucional",3],["Direito Administrativo",3],["Direito Processual Civil",3],["Direito Tributário",3],["Direito Financeiro",0.5],["Direito Civil",0.5],["Direito Empresarial",0.5],["Direito do Trabalho",0.5],["Direito Processual do Trabalho",0.5],["Revisão e simulados",2]],ids={};
 defs.forEach(function(d){var s=state.subjects.filter(function(x){return x.name.toLowerCase()===d[0].toLowerCase()})[0];
@@ -173,13 +259,13 @@ save()}catch(e){}}
 function inicio(){var m=monday(new Date()),e=addDays(m,6),tw=sum(m,e),S=fs(),goal=S.reduce(function(t,s){return t+(+s.goal||0)},0)*60,today=ymd(new Date()),vals=[],labs=[],ti=-1,days=0,now=new Date(),t0=addDays(now,-29);
 for(var i=0;i<7;i++){var d=addDays(m,i),v=sum(d,d);vals.push(v);labs.push(DIAS[i]);if(v)days++;if(ymd(d)===today)ti=i}
 var st=streak(),h=chips()+'<h1>Olá! Bora estudar?</h1><p class="sub">'+(days?days+(days>1?' dias':' dia')+' de estudo nesta semana.':'Nenhum estudo registrado nesta semana ainda.')+'</p>';
-h+='<div class="hero"><div class="big">'+fmt(tw)+(goal?'<small>de '+fmt(goal)+'</small>':'')+'</div><p>'+(goal?(tw>=goal?'Meta da semana batida! 🎉':'Faltam '+fmt(goal-tw)+' para a meta.'):'Defina metas em Matérias para acompanhar.')+'</p>'+(goal?'<div class="bar"><i style="width:'+Math.min(100,tw/goal*100)+'%"></i></div>':'')+'<div class="pill">🔥 '+st+(st===1?' dia':' dias')+' seguidos</div></div>';
+h+='<div class="hero"><div class="hero-flex"><div style="flex:1;min-width:200px"><div class="big">'+fmt(tw)+(goal?'<small>de '+fmt(goal)+'</small>':'')+'</div><p>'+(goal?(tw>=goal?'Meta da semana batida! 🎉':'Faltam '+fmt(goal-tw)+' para a meta.'):'Defina metas em Matérias para acompanhar.')+'</p>'+(goal?'<div class="bar"><i style="width:'+Math.min(100,tw/goal*100)+'%"></i></div>':'')+'<div class="pill"><span class="flame">🔥</span> '+st+(st===1?' dia':' dias')+' seguidos</div></div>'+ARTE_HERO+'</div></div>'+dicaCard();
 var hj=state.plan.filter(function(b){return b.day===ti}).sort(function(a,b){return a.time<b.time?-1:1});
 h+='<h2>Hoje no cronograma</h2>'+pgeCard()+(hj.length?'<div class="panel" style="margin-top:12px"><div class="grp">Blocos semanais de hoje</div>'+hj.map(function(b){return blocoRow(b,false)}).join("")+'<button class="alt" data-go="cron">Abrir cronograma semanal</button></div>':'');
 h+=provas()+'<div class="grid c2"><div><h2>Por dia</h2><div class="panel">'+bars(vals,labs,ti)+'</div></div><div><h2>Metas por matéria</h2><div class="panel">';
 if(!S.length)h+='<div class="empty">Nenhuma matéria aqui ainda.<br><button class="primary" data-go="materias">Adicionar matéria</button></div>';
 else h+=S.map(function(s){var t=sum(m,e,s.id),g=(+s.goal||0)*60;
-return '<div class="subj"><div class="row"><span class="name"><i class="dot" style="--c:'+s.color+'"></i><b>'+ico(s)+' '+esc(s.name)+'</b></span><span class="mut">'+fmt(t)+(g?' / '+fmt(g):'')+'</span></div><div class="bar"><i style="--c:'+s.color+';width:'+(g?Math.min(100,t/g*100):(t?100:0))+'%"></i></div></div>'}).join("");
+var di=discInfo(s.name),cor=di?di.c:s.color;return '<div class="subj"><div class="row"><span class="name"><span class="disc-ico" style="--c:'+cor+'">'+ico(s)+'</span><b>'+esc(s.name)+'</b></span><span class="mut">'+fmt(t)+(g?' / '+fmt(g):'')+'</span></div><div class="bar"><i style="--c:'+cor+';width:'+(g?Math.min(100,t/g*100):(t?100:0))+'%"></i></div></div>'}).join("");
 h+='</div></div></div>';
 var w8=[],l8=[];for(i=7;i>=0;i--){var a=addDays(m,-7*i);w8.push(sum(a,addDays(a,6)));l8.push(a.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))}
 var L=state.logs.filter(ok),qs=L.reduce(function(t,l){return t+(l.q||0)},0),ac=L.reduce(function(t,l){return t+(l.a||0)},0);
@@ -201,7 +287,7 @@ h+='<button class="primary" id="fsave">Salvar registro</button></form><h2>Últim
 var ls=state.logs.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1)}).slice(0,15);
 if(!ls.length)h+='<div class="empty">Seus registros aparecem aqui.</div>';
 h+=ls.map(function(l){var s=subj(l.subject)||{name:"Matéria removida",color:"#999",area:"faculdade"};
-return '<div class="item row"><div style="min-width:0"><span class="name"><i class="dot" style="--c:'+s.color+'"></i><b>'+ico(s)+' '+esc(s.name)+'</b></span><div class="mut">'+parse(l.date).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"})+' · '+fmt(l.min)+(l.type?' · '+l.type:'')+(l.q?' · '+(l.a||0)+'/'+l.q+' acertos':'')+(l.note?' · '+esc(l.note):'')+'</div></div><button class="ghost" data-dl="'+l.id+'" aria-label="Excluir registro">Excluir</button></div>'}).join("");
+var di=discInfo(s.name);return '<div class="item row"><div style="min-width:0"><span class="name"><span class="disc-ico" style="--c:'+(di?di.c:s.color)+'">'+ico(s)+'</span><b>'+esc(s.name)+'</b></span><div class="mut">'+parse(l.date).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"})+' · '+fmt(l.min)+(l.type?' · '+l.type:'')+(l.q?' · '+(l.a||0)+'/'+l.q+' acertos':'')+(l.note?' · '+esc(l.note):'')+'</div></div><button class="ghost" data-dl="'+l.id+'" aria-label="Excluir registro">Excluir</button></div>'}).join("");
 return h+'</div>'}
 
 function cron(){var L=state.plan.filter(function(b){return b.day===cd}).sort(function(a,b){return a.time<b.time?-1:1}),tot=state.plan.length,dn=state.plan.filter(isDone).length,mins=state.plan.reduce(function(t,b){return t+b.dur},0);
@@ -233,7 +319,7 @@ h+='<form class="panel" style="margin-top:12px" onsubmit="return false"><label f
 h+='<h2>Suas matérias</h2><div class="panel">';
 if(!state.subjects.length)h+='<div class="empty">Nenhuma matéria cadastrada.</div>';
 ["faculdade","concurso"].forEach(function(a){var L=state.subjects.filter(function(s){return s.area===a});if(!L.length)return;
-h+='<div class="grp">'+AREAS[a].i+' '+(a==="faculdade"?'5º período de Direito':'Concurso')+'</div>'+L.map(function(s){return '<div class="item row"><span class="name"><i class="dot" style="--c:'+s.color+'"></i><b>'+esc(s.name)+'</b></span><span class="row"><input type="number" data-g="'+s.id+'" value="'+s.goal+'" min="0" max="80" step="0.5" style="width:74px" aria-label="Meta semanal de '+esc(s.name)+' em horas"><span class="mut">h/sem</span><button class="ghost" data-ds="'+s.id+'" aria-label="Excluir matéria">Excluir</button></span></div>'}).join("")});
+h+='<div class="grp">'+AREAS[a].i+' '+(a==="faculdade"?'5º período de Direito':'Concurso')+'</div>'+L.map(function(s){var di=discInfo(s.name);return '<div class="item row"><span class="name"><span class="disc-ico" style="--c:'+(di?di.c:s.color)+'">'+ico(s)+'</span><b>'+esc(s.name)+'</b></span><span class="row"><input type="number" data-g="'+s.id+'" value="'+s.goal+'" min="0" max="80" step="0.5" style="width:74px" aria-label="Meta semanal de '+esc(s.name)+' em horas"><span class="mut">h/sem</span><button class="ghost" data-ds="'+s.id+'" aria-label="Excluir matéria">Excluir</button></span></div>'}).join("")});
 h+='</div><h2>Provas e prazos</h2><form class="panel" onsubmit="return false"><label for="pn">Nome</label><input id="pn" maxlength="40" placeholder="Ex.: AB1 de Civil, concurso TRT">';
 h+='<div class="two"><div><label for="pd">Data</label><input type="date" id="pd"></div><div><label for="pa">Área</label><select id="pa"><option value="faculdade">🎓 Faculdade</option><option value="concurso">📋 Concurso</option></select></div></div><button class="primary" id="psave">Adicionar prova</button></form>';
 if(state.exams.length)h+='<div class="panel" style="margin-top:12px">'+state.exams.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(x){return '<div class="item row"><div><b>'+AREAS[x.area].i+' '+esc(x.name)+'</b><div class="mut">'+parse(x.date).toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})+'</div></div><button class="ghost" data-dp="'+x.id+'">Excluir</button></div>'}).join("")+'</div>';
@@ -243,13 +329,14 @@ function atual(){
 var prova=new Date(2027,1,14),hoje=new Date();hoje=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate());
 var dias=Math.round((prova-hoje)/864e5);
 var h='<h1>Cronograma atual de estudos</h1><p class="sub">Estágio em Direito na PGE-PE · Edital nº 001/2026 (IGEDUC)</p>';
-h+='<div class="hero"><div class="big">'+(dias>1?dias+'<small>dias para a prova</small>':dias===1?'1<small>dia para a prova</small>':dias===0?'Hoje!<small>é o dia da prova 🎉</small>':'Prova realizada')+'</div>';
+var pp=pgeProg();
+h+='<div class="hero"><div class="hero-flex"><div style="flex:1;min-width:200px"><div class="big">'+(dias>1?dias+'<small>dias para a prova</small>':dias===1?'1<small>dia para a prova</small>':dias===0?'Hoje!<small>é o dia da prova 🎉</small>':'Prova realizada')+'</div>';
 h+='<p>Prova objetiva: <b>domingo, 14/02/2027, das 14h às 17h</b>, no Recife.</p>';
-h+='<div class="pill">60 questões · 100 pontos · corte de 50 pontos</div></div>';
+h+='<div class="pill">🎯 60 questões · 100 pontos · corte de 50</div></div>'+(pp.comecou?anel(pp.pct,'do caminho'):ARTE_HERO)+'</div>'+pgeBarra()+'</div>';
 if(hoje<=new Date(2026,11,29))h+='<div class="note" style="margin-top:12px">💳 <b>Boleto da inscrição: R$ 30,00</b> — pague até <b>29/12/2026</b> para confirmar sua inscrição. <a class="lnk" style="margin:0" href="https://igeduc.selecao.net.br/informacoes/194/" target="_blank" rel="noopener">Página oficial da seleção ↗</a></div>';
 var DISC=[["Direito Constitucional",10,20,1],["Direito Administrativo",10,20,1],["Direito Processual Civil",10,20,1],["Direito Tributário",10,20,1],["Direito Financeiro",4,4,0],["Direito Civil",4,4,0],["Direito Empresarial",4,4,0],["Direito do Trabalho",4,4,0],["Direito Processual do Trabalho",4,4,0]];
 h+='<h2>Disciplinas e peso na prova</h2><div class="panel">'+DISC.map(function(d){
-return '<div class="subj"><div class="row"><span class="name"><b>'+d[0]+'</b>'+(d[3]?' <span class="badge a">PRIORIDADE</span>':'')+'</span><span class="mut">'+d[1]+' questões · '+d[2]+' pontos</span></div><div class="bar"><i style="--c:'+(d[3]?'#c94a85':'#a38ae0')+';width:'+(d[2]/20*100)+'%"></i></div></div>'}).join("");
+var di=discInfo(d[0]);return '<div class="subj"><div class="row"><span class="name"><span class="disc-ico" style="--c:'+di.c+'">'+di.i+'</span><b>'+d[0]+'</b>'+(d[3]?' <span class="badge a">PRIORIDADE</span>':'')+'</span><span class="mut">'+d[1]+' questões · '+d[2]+' pontos</span></div><div class="bar"><i style="--c:'+di.c+';width:'+(d[2]/20*100)+'%"></i></div></div>'}).join("");
 h+='<p class="mut" style="margin:12px 0 0">As 4 disciplinas prioritárias somam 40 questões e <b>80 dos 100 pontos</b> — é nelas que a aprovação se decide. As outras 5 valem 4 pontos cada: revisão de lei seca e questões resolve.</p></div>';
 var CONTEUDO=[["🔍 Análise da banca IGEDUC","conteudo/banca-igeduc.html","Como a banca escreve as questões, o que caiu na PGE-PE 2025 e a projeção para a sua prova"],
 ["⚖️ Direito Constitucional","conteudo/constitucional.html","10 questões · 20 pontos — mapa, resumo direcionado e 10 questões de treino comentadas"],
@@ -261,8 +348,8 @@ var CONTEUDO=[["🔍 Análise da banca IGEDUC","conteudo/banca-igeduc.html","Com
 ["🏢 Direito Empresarial","conteudo/empresarial.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
 ["👷 Direito do Trabalho","conteudo/trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"],
 ["⚒️ Direito Processual do Trabalho","conteudo/processual-do-trabalho.html","4 questões · 4 pontos — mapa, resumo direcionado e 5 questões de treino comentadas"]];
-h+='<h2>📚 Conteúdo direcionado (banca IGEDUC)</h2><div class="panel">'+CONTEUDO.map(function(c){
-return '<div class="item"><a class="lnk" style="margin:0;font-size:1rem" href="'+c[1]+'">'+c[0]+' →</a><div class="mut">'+c[2]+'</div></div>'}).join("");
+h+='<h2>📚 Conteúdo direcionado (banca IGEDUC)</h2><div class="grid c2">'+CONTEUDO.map(function(c){
+var di=discInfo(c[0]);return '<div class="card conteudo-card" style="--c:'+(di?di.c:'#8b5cf6')+'"><a class="lnk" style="margin:0" href="'+c[1]+'">'+c[0]+' →</a><div class="mut" style="margin-top:4px">'+c[2]+'</div></div>'}).join("")+'</div><div class="panel" style="margin-top:14px">';
 h+='<p class="mut" style="margin:12px 0 0">Material feito a partir do edital e do estilo da prova de estágio da PGE-PE 2025 (mesma banca). Nas questões de treino, tente responder antes de abrir o gabarito comentado.</p></div>';
 var t=ymd(hoje);
 h+='<h2>Cronograma dia a dia · 04/01 a 13/02/2027</h2>';
@@ -270,14 +357,14 @@ h+='<div class="note">🗓️ <b>2h de estudo todos os dias, das 16h às 18h</b>
 PGESEM.forEach(function(s){var ini=PGE[s[0]][0],fim=PGE[s[1]-1][0],agora=t>=ini&&t<=fim;
 h+='<div class="card'+(agora?' semana-atual':'')+'" style="margin-top:14px"><span class="badge '+(agora?'a':'p')+'">'+s[2].toUpperCase()+(agora?' · VOCÊ ESTÁ AQUI':'')+'</span><div class="mut" style="margin:6px 0 2px">'+s[3]+'</div>';
 for(var i=s[0];i<s[1];i++){var d=PGE[i],dt=parse(d[0]),ehHoje=d[0]===t,passou=d[0]<t;
-h+='<div class="item"'+(passou?' style="opacity:.55"':'')+'><div class="row"><span class="name"><b>'+DIAS[(dt.getDay()+6)%7]+' '+d[0].slice(8,10)+'/'+d[0].slice(5,7)+'</b>'+(ehHoje?' <span class="badge a">HOJE</span>':'')+'</span><span class="mut">2h</span></div><div style="margin-top:4px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:4px">'+d[3]+'</div><a class="lnk" href="'+d[4]+'">Abrir material →</a></div>'}
+var di=discInfo(d[1]);h+='<div class="item dia" style="--c:'+(di?di.c:'#a855f7')+(passou?';opacity:.55':'')+'"><div class="row"><span class="name"><b>'+DIAS[(dt.getDay()+6)%7]+' '+d[0].slice(8,10)+'/'+d[0].slice(5,7)+'</b>'+(ehHoje?' <span class="badge a">HOJE</span>':'')+'</span><span class="mut">2h</span></div><div style="margin-top:4px"><b>'+d[1]+'</b> — '+d[2]+'</div><div class="mut" style="margin-top:4px">'+d[3]+'</div><a class="lnk" href="'+d[4]+'">Abrir material →</a></div>'}
 h+='</div>'});
 h+='<div class="note" style="margin-top:16px">🎯 <b>Dicas rápidas:</b> 2h por dia, todos os dias, vale mais que maratona no fim de semana; se um dia falhar, não tente compensar dobrando — só siga o cronograma; e confirme o local da prova na <a class="lnk" style="margin:0" href="https://igeduc.selecao.net.br/informacoes/194/" target="_blank" rel="noopener">página oficial da seleção ↗</a> quando sair o cartão de confirmação.</div>';
 return h}
 
 function render(){var v={inicio:inicio,registrar:registrar,cron:cron,atual:atual,editais:editais,materias:materias}[view];
 document.documentElement.style.setProperty("--ac",(AREAS[fil]||AREAS.faculdade).c);
-$("#app").innerHTML=v();document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===view)})}
+var app=$("#app");app.innerHTML=v();app.classList.remove("fade");void app.offsetWidth;app.classList.add("fade");document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.v===view)})}
 function go(v){view=v;render();window.scrollTo(0,0)}
 function confirm_(msg){if(pending===msg){pending=null;return true}pending=msg;toast("Toque em Excluir de novo para confirmar.");setTimeout(function(){pending=null},3000);return false}
 function addBulk(area){var ls=$("#bk").value.split("\n").map(function(x){return x.trim()}).filter(Boolean),c=0;
@@ -287,13 +374,13 @@ save();toast(c?c+" matérias adicionadas ✓":"Digite ao menos uma matéria nova
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
 if(d.v)return go(d.v);if(d.go)return go(d.go);
 if(d.f){fil=d.f;return render()}if(d.e){efil=d.e;return render()}if(d.cd){cd=+d.cd;return render()}
-if(d.ck){var b=state.plan.filter(function(x){return x.id===d.ck})[0];b.done=b.done||{};b.done[wk()]=!b.done[wk()];save();return render()}
+if(d.ck){var b=state.plan.filter(function(x){return x.id===d.ck})[0];b.done=b.done||{};b.done[wk()]=!b.done[wk()];save();if(b.done[wk()]){festejar();toast("Bloco concluído! 🎉")}return render()}
 if(d.db){state.plan=state.plan.filter(function(x){return x.id!==d.db});save();return render()}
 if(d.t==="go"){if(tm.run){tm.acc+=Date.now()-tm.t0;tm.run=false}else{tm.t0=Date.now();tm.run=true}t.textContent=tm.run?"⏸ Pausar":"▶ Iniciar";return}
 if(d.t==="use"){var mn=Math.max(1,Math.round(tms()/60));$("#fh").value=Math.floor(mn/60);$("#fm").value=mn%60;tm={run:false,t0:0,acc:0};$("#tmd").textContent=tfmt(0);$("[data-t=go]").textContent="▶ Iniciar";return toast("Tempo preenchido: "+fmt(mn))}
 if(t.id==="fsave"){var min=(+$("#fh").value||0)*60+(+$("#fm").value||0),dt=$("#fd").value,q=+$("#fq").value||0,a=+$("#fa").value||0;
 if(min<=0)return toast("Informe um tempo maior que zero.");if(!dt)return toast("Escolha o dia.");if(a>q)return toast("Acertos não podem passar das questões.");
-state.logs.push({id:uid(),subject:$("#fs").value,date:dt,min:min,type:$("#ft").value,q:q,a:a,note:$("#fn").value.trim()});save();toast("Registro salvo ✓");return render()}
+state.logs.push({id:uid(),subject:$("#fs").value,date:dt,min:min,type:$("#ft").value,q:q,a:a,note:$("#fn").value.trim()});save();festejar();toast("Estudo registrado! 🎉 "+fmt(min)+" no caminho da aprovação.");return render()}
 if(t.id==="bsave"){var du=+$("#bm").value||0;if(du<=0||!$("#bt").value)return toast("Informe horário e duração.");cd=+$("#bd").value;state.plan.push({id:uid(),day:cd,subject:$("#bs").value,time:$("#bt").value,dur:du,done:{}});save();toast("Bloco adicionado ✓");return render()}
 if(t.id==="ssave"){var n=$("#sn").value.trim();if(!n)return toast("Digite o nome da matéria.");
 state.subjects.push({id:uid(),name:n,area:$("#sa").value,goal:Math.max(0,+$("#sg").value||0),color:$("#sc").value});save();toast("Matéria adicionada ✓");return render()}
